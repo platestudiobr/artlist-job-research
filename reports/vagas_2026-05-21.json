@@ -1,0 +1,14 @@
+{
+  "data_referencia": "2026-05-21",
+  "data_coleta": "2026-05-22",
+  "total_vagas": 0,
+  "vagas": [],
+  "erros": [
+    {
+      "erro": "Servidor ArtBlast não encontrado",
+      "servidores_disponiveis": [
+        "Plate Studio"
+      ]
+    }
+  ]
+}
