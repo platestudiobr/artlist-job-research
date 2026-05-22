@@ -1,14 +1,432 @@
 {
   "data_referencia": "2026-05-21",
   "data_coleta": "2026-05-22",
-  "total_vagas": 0,
-  "vagas": [],
-  "erros": [
+  "total_vagas": 53,
+  "vagas": [
     {
-      "erro": "Servidor ArtBlast não encontrado",
-      "servidores_disponiveis": [
-        "Plate Studio"
-      ]
+      "cargo": "👤 3D Artist at Msr Technology Group",
+      "empresa": "Msr Technology Group",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417155486",
+      "descricao": "👤 3D Artist at Msr Technology Group | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 3 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior 3D Artist at Tink Team Ltd",
+      "empresa": "Tink Team Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4418049240",
+      "descricao": "👤 Senior 3D Artist at Tink Team Ltd | 🇬🇧 United Kingdom • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Artist at Vietart Production",
+      "empresa": "Vietart Production",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416574642",
+      "descricao": "👤 3D Artist at Vietart Production | 🇻🇳 Vietnam • 🌎 On-Site | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Artist at Mwdn",
+      "empresa": "Mwdn",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416563145",
+      "descricao": "👤 3D Artist at Mwdn | 🇺🇦 Ukraine • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Mid-Senior 3D Artist at Goku Vietnam Jsc",
+      "empresa": "Goku Vietnam Jsc",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416397495",
+      "descricao": "👤 Mid-Senior 3D Artist at Goku Vietnam Jsc | 🇻🇳 Vietnam • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Lighting Artist at Scanline Vfx",
+      "empresa": "Scanline Vfx",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416373699",
+      "descricao": "👤 Lighting Artist at Scanline Vfx | 🇰🇷 South Korea • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 2D Animator VFX Artist at Brn Metaverse",
+      "empresa": "Brn Metaverse",
+      "apply_link": "https://www.linkedin.com/jobs/view/4414045328",
+      "descricao": "👤 2D Animator VFX Artist at Brn Metaverse | 🇹🇷 Turkey • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "vfx-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Homa",
+      "empresa": "Homa",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417702357",
+      "descricao": "👤 Senior VFX Artist at Homa | 🇬🇧 United Kingdom • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "vfx-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Multimedia VFX Artist at PepsiCo",
+      "empresa": "PepsiCo",
+      "apply_link": "https://www.pepsicojobs.com/jobs/454289?lang=en-us&iisn=linkedin",
+      "descricao": "👤 Multimedia VFX Artist at PepsiCo | 🇲🇽 Mexico • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "vfx-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Absurd Ventures",
+      "empresa": "Absurd Ventures",
+      "apply_link": "https://grnh.se/j9pe1cjt7us",
+      "descricao": "👤 Senior VFX Artist at Absurd Ventures | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "vfx-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Keywords Studios",
+      "empresa": "Keywords Studios",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417391165",
+      "descricao": "👤 Senior VFX Artist at Keywords Studios | 🇨🇦 Canada • 🌎 Remote • 💵  95,000 CAD to 100,000 CAD per year • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "vfx-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Graduate Motion Designer at Compost Creative",
+      "empresa": "Compost Creative",
+      "apply_link": "https://www.linkedin.com/jobs/view/4334085504",
+      "descricao": "👤 Graduate Motion Designer at Compost Creative | 🇬🇧 United Kingdom • 🌎 On-Site • 📊 Entry level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Graphics Designer at Accountancy Action",
+      "empresa": "Accountancy Action",
+      "apply_link": "https://www.linkedin.com/jobs/view/4418100328",
+      "descricao": "👤 Motion Graphics Designer at Accountancy Action | 🇬🇧 United Kingdom • 🌎 On-Site • 💵  40,000 GBP to 50,000 GBP per year • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Mvp One",
+      "empresa": "Mvp One",
+      "apply_link": "https://cdg.bamboohr.com/careers/84?source=aWQ9MjA%3D",
+      "descricao": "👤 Motion Designer at Mvp One | 🇺🇸 United States • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer Ads Specialist at Ionis Education Group",
+      "empresa": "Ionis Education Group",
+      "apply_link": "https://careers.werecruit.io/fr/ionis-group/offres/motion-designer--graphist-ads-specialist-f4b386?src=Linkedin",
+      "descricao": "👤 Motion Designer Ads Specialist at Ionis Education Group | 🇫🇷 France • 🌎 On-Site | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Junior Motion Designer at Dorst Lesser",
+      "empresa": "Dorst Lesser",
+      "apply_link": "https://dorstenlesser.homerun.co/junior-motion-designer",
+      "descricao": "👤 Junior Motion Designer at Dorst Lesser | 🇳🇱 Netherlands • 🌎 On-Site • 📊 Entry level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at Wpp Production Chennai",
+      "empresa": "Wpp Production Chennai",
+      "apply_link": "https://www.wppproduction.com/careers/job/senior-motion-designer-5997719004?gh_jid=5997719004",
+      "descricao": "👤 Senior Motion Designer at Wpp Production Chennai | 🇬🇧 United Kingdom • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Liberty Energy",
+      "empresa": "Liberty Energy",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416577576",
+      "descricao": "👤 Motion Designer at Liberty Energy | 🇺🇸 United States • 🌎 On-Site • 💵  58,000 USD to 74,000 USD per year • 📊 Associate | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at DualEntry",
+      "empresa": "DualEntry",
+      "apply_link": "https://jobs.ashbyhq.com/dualentry/564fa354-756d-4214-8f8c-32aa1c427f0f?src=LinkedIn",
+      "descricao": "👤 Senior Motion Designer at DualEntry | 🇪🇺 European Union • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Sustain Video",
+      "empresa": "Sustain Video",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417334299",
+      "descricao": "👤 Motion Designer at Sustain Video | 🇬🇧 United Kingdom • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Graphics Artist Editor at Trapeze Ltd",
+      "empresa": "Trapeze Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416579415",
+      "descricao": "👤 Motion Graphics Artist Editor at Trapeze Ltd | 🇺🇸 United States • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at WPP Production",
+      "empresa": "WPP Production",
+      "apply_link": "https://www.wppproduction.com/careers/jobs/5997719004?gh_jid=5997719004&gh_src=9ea6f5ad4us",
+      "descricao": "👤 Senior Motion Designer at WPP Production | 🇬🇧 United Kingdom • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at St Robo",
+      "empresa": "St Robo",
+      "apply_link": "https://join.com/companies/sanktrobo/16171441-senior-motion-designer-m-f-x-stage-visuals?pid=e65242534431eadcb0c9",
+      "descricao": "👤 Senior Motion Designer at St Robo | 🇩🇪 Germany • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Junior Motion Designer at The Industry Club",
+      "empresa": "The Industry Club",
+      "apply_link": "https://apply.jobadder.com/eu3/1719/686641/upxrloutvyeu7krdpydyyrjfre",
+      "descricao": "👤 Junior Motion Designer at The Industry Club | 🇬🇧 United Kingdom • 🌎 On-Site • 📊 Entry level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Lowe Rental",
+      "empresa": "Lowe Rental",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416543237",
+      "descricao": "👤 Motion Designer at Lowe Rental | 🇬🇧 United Kingdom • 🌎 On-Site • 📊 Associate | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer And Editor at Scotiabank",
+      "empresa": "Scotiabank",
+      "apply_link": "https://jobs.scotiabank.com/job/Toronto-Motion-Designer-and-Editor-ON-M5H1H1/602671417/?feedId=354060&utm_source=LinkedInJobPostings&utm_campaign=ScotiaBank_Linkedin",
+      "descricao": "👤 Motion Designer And Editor at Scotiabank | 🇨🇦 Canada • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Animator Character Designer at 7fridays",
+      "empresa": "N/D",
+      "apply_link": "https://www.linkedin.com/jobs/view/4418123464",
+      "descricao": "👤 Animator Character Designer at 7fridays | 🇩🇪 Germany • 🌎 Remote | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior 3D Artist at Tink Team Ltd",
+      "empresa": "Tink Team Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4418049240",
+      "descricao": "👤 Senior 3D Artist at Tink Team Ltd | 🇬🇧 United Kingdom • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 2D Animator VFX Artist at Brn Metaverse",
+      "empresa": "Brn Metaverse",
+      "apply_link": "https://www.linkedin.com/jobs/view/4414045328",
+      "descricao": "👤 2D Animator VFX Artist at Brn Metaverse | 🇹🇷 Turkey • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at DualEntry",
+      "empresa": "DualEntry",
+      "apply_link": "https://jobs.ashbyhq.com/dualentry/564fa354-756d-4214-8f8c-32aa1c427f0f?src=LinkedIn",
+      "descricao": "👤 Senior Motion Designer at DualEntry | 🇪🇺 European Union • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Homa",
+      "empresa": "Homa",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417702357",
+      "descricao": "👤 Senior VFX Artist at Homa | 🇬🇧 United Kingdom • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Sports Animator at Bruntwork",
+      "empresa": "Bruntwork",
+      "apply_link": "https://apply.bruntworkcareers.co/jobs/54795869619?sourcer_id=LinkedInRecELR",
+      "descricao": "👤 3D Sports Animator at Bruntwork | 🇪🇺 European Union • 🌎 Remote • 📊 Associate | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Character Modeler Animator at Artblock",
+      "empresa": "Artblock",
+      "apply_link": "https://go.artblock.cz/game-artist",
+      "descricao": "👤 3D Character Modeler Animator at Artblock | 🇨🇿 Czech Republic • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Animator at Blackbird Interactive",
+      "empresa": "Blackbird Interactive",
+      "apply_link": "https://jobs.lever.co/blackbirdinteractive/846b311f-81f8-48cd-b96b-0f742f668a5f/apply?lever-source=LinkedIn",
+      "descricao": "👤 Animator at Blackbird Interactive | 🇨🇦 Canada • 🌎 Remote • 💵  70,000 CAD to 85,000 CAD per year | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Keywords Studios",
+      "empresa": "Keywords Studios",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417391165",
+      "descricao": "👤 Senior VFX Artist at Keywords Studios | 🇨🇦 Canada • 🌎 Remote • 💵  95,000 CAD to 100,000 CAD per year • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior 3D Animator at Hyperhug",
+      "empresa": "Hyperhug",
+      "apply_link": "https://jobs.ashbyhq.com/hyperhug/423c68b5-69af-48ab-89ee-0797ce3eb3f6/application?utm_source=9exErPGlgx",
+      "descricao": "👤 Senior 3D Animator at Hyperhug | 🇨🇾 Cyprus • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Artist at Msr Technology Group",
+      "empresa": "Msr Technology Group",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417155486",
+      "descricao": "👤 3D Artist at Msr Technology Group | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 3 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Animator Virtual Reality at Edplus Arizona State University",
+      "empresa": "Edplus Arizona State University",
+      "apply_link": "https://asu.wd1.myworkdayjobs.com/en-US/ASUStaffCareers/job/XMLNAME-3D-Animator--Virtual-Reality_JR121230",
+      "descricao": "👤 3D Animator Virtual Reality at Edplus Arizona State University | 🇺🇸 United States • 🌎 On-Site • 💵  70,000 USD to 90,000 USD per year • 📊 Associate | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Mvp One",
+      "empresa": "Mvp One",
+      "apply_link": "https://cdg.bamboohr.com/careers/84?source=aWQ9MjA%3D",
+      "descricao": "👤 Motion Designer at Mvp One | 🇺🇸 United States • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer at Liberty Energy",
+      "empresa": "Liberty Energy",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416577576",
+      "descricao": "👤 Motion Designer at Liberty Energy | 🇺🇸 United States • 🌎 On-Site • 💵  58,000 USD to 74,000 USD per year • 📊 Associate | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Graphics Artist Editor at Trapeze Ltd",
+      "empresa": "Trapeze Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4416579415",
+      "descricao": "👤 Motion Graphics Artist Editor at Trapeze Ltd | 🇺🇸 United States • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Animator at Detective Sam And The Bible Time Travelers",
+      "empresa": "Detective Sam And The Bible Time Travelers",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417388417",
+      "descricao": "👤 Animator at Detective Sam And The Bible Time Travelers | 🇺🇸 United States • 🌎 On-Site | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior VFX Artist at Absurd Ventures",
+      "empresa": "Absurd Ventures",
+      "apply_link": "https://grnh.se/j9pe1cjt7us",
+      "descricao": "👤 Senior VFX Artist at Absurd Ventures | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "us-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Animator Character Designer at 7fridays",
+      "empresa": "N/D",
+      "apply_link": "https://www.linkedin.com/jobs/view/4418123464",
+      "descricao": "👤 Animator Character Designer at 7fridays | 🇩🇪 Germany • 🌎 Remote | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Motion Designer Ads Specialist at Ionis Education Group",
+      "empresa": "Ionis Education Group",
+      "apply_link": "https://careers.werecruit.io/fr/ionis-group/offres/motion-designer--graphist-ads-specialist-f4b386?src=Linkedin",
+      "descricao": "👤 Motion Designer Ads Specialist at Ionis Education Group | 🇫🇷 France • 🌎 On-Site | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Junior Motion Designer at Dorst Lesser",
+      "empresa": "Dorst Lesser",
+      "apply_link": "https://dorstenlesser.homerun.co/junior-motion-designer",
+      "descricao": "👤 Junior Motion Designer at Dorst Lesser | 🇳🇱 Netherlands • 🌎 On-Site • 📊 Entry level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at DualEntry",
+      "empresa": "DualEntry",
+      "apply_link": "https://jobs.ashbyhq.com/dualentry/564fa354-756d-4214-8f8c-32aa1c427f0f?src=LinkedIn",
+      "descricao": "👤 Senior Motion Designer at DualEntry | 🇪🇺 European Union • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Animator at Avalanche Studios Group",
+      "empresa": "Avalanche Studios Group",
+      "apply_link": "https://jobs.lever.co/avalanchestudios/9a4037e4-b8dc-4bea-95a5-cbfab3e66f5b/apply",
+      "descricao": "👤 Animator at Avalanche Studios Group | 🇸🇪 Sweden • 🌎 On-Site | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior Motion Designer at St Robo",
+      "empresa": "St Robo",
+      "apply_link": "https://join.com/companies/sanktrobo/16171441-senior-motion-designer-m-f-x-stage-visuals?pid=e65242534431eadcb0c9",
+      "descricao": "👤 Senior Motion Designer at St Robo | 🇩🇪 Germany • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Sports Animator at Bruntwork",
+      "empresa": "Bruntwork",
+      "apply_link": "https://apply.bruntworkcareers.co/jobs/54795869619?sourcer_id=LinkedInRecELR",
+      "descricao": "👤 3D Sports Animator at Bruntwork | 🇪🇺 European Union • 🌎 Remote • 📊 Associate | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Character Modeler Animator at Artblock",
+      "empresa": "Artblock",
+      "apply_link": "https://go.artblock.cz/game-artist",
+      "descricao": "👤 3D Character Modeler Animator at Artblock | 🇨🇿 Czech Republic • 🌎 Remote | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 Senior 3D Animator at Hyperhug",
+      "empresa": "Hyperhug",
+      "apply_link": "https://jobs.ashbyhq.com/hyperhug/423c68b5-69af-48ab-89ee-0797ce3eb3f6/application?utm_source=9exErPGlgx",
+      "descricao": "👤 Senior 3D Animator at Hyperhug | 🇨🇾 Cyprus • 🌎 Remote • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "eu-jobs",
+      "data_coleta": "2026-05-22"
+    },
+    {
+      "cargo": "👤 3D Artist at Msr Technology Group",
+      "empresa": "Msr Technology Group",
+      "apply_link": "https://www.linkedin.com/jobs/view/4417155486",
+      "descricao": "👤 3D Artist at Msr Technology Group | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 3 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-us-jobs",
+      "data_coleta": "2026-05-22"
     }
-  ]
+  ],
+  "erros": []
 }
