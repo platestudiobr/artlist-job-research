@@ -65,6 +65,7 @@ TARGET_CHANNELS = [
     "us-jobs",
     "eu-jobs",
     "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
