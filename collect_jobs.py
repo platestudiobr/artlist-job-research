@@ -62,9 +62,26 @@ TARGET_CHANNELS = [
     "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
+]
+
+# Locations/countries that speak English or Portuguese (used for geo filter)
+ALLOWED_LANG_KW = [
+    "remote", "remoto", "worldwide", "global",
+    # English-speaking
+    "usa", "us", "united states", "canada", "uk", "united kingdom",
+    "australia", "new zealand", "ireland", "south africa",
+    # Portuguese-speaking
+    "brazil", "brasil", "portugal", "angola", "mozambique",
+]
+# If message mentions a non-EN/PT country as primary location, reject
+BLOCKED_LOCATIONS = [
+    "france", "paris", "germany", "berlin", "munich", "spain", "madrid",
+    "barcelona", "italy", "rome", "milan", "netherlands", "amsterdam",
+    "sweden", "stockholm", "norway", "oslo", "denmark", "copenhagen",
+    "poland", "warsaw", "japan", "tokyo", "china", "beijing", "shanghai",
+    "korea", "seoul", "mexico", "india", "mumbai", "bangalore", "argentina",
+    "chile", "colombia",
 ]
 
 INCLUDE_TERMS = [
@@ -141,7 +158,12 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    # Reject jobs explicitly tied to non-EN/PT locations
+    if any(loc in lower for loc in BLOCKED_LOCATIONS):
+        return False
+    return True
 
 
 def is_yesterday(snowflake_id: str) -> bool:
