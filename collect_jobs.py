@@ -62,9 +62,7 @@ TARGET_CHANNELS = [
     "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
@@ -79,7 +77,29 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming"]
+
+# Non-English/Portuguese speaking locations to exclude
+EXCLUDE_LOCATIONS = [
+    "paris", "france", "french", "lyon", "marseille",
+    "berlin", "germany", "german", "munich", "hamburg", "frankfurt",
+    "madrid", "spain", "spanish", "barcelona", "seville",
+    "rome", "italy", "italian", "milan", "naples",
+    "tokyo", "japan", "japanese", "osaka",
+    "seoul", "korea", "korean",
+    "amsterdam", "netherlands", "dutch",
+    "stockholm", "sweden", "swedish",
+    "copenhagen", "denmark", "danish",
+    "oslo", "norway", "norwegian",
+    "helsinki", "finland", "finnish",
+    "warsaw", "poland", "polish",
+    "prague", "czech",
+    "budapest", "hungary", "hungarian",
+    "moscow", "russia", "russian",
+    "beijing", "shanghai", "china", "chinese",
+    "dubai", "uae", "arabic",
+    "mexico", "mexican", "argentina", "colombia", "chile",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -140,6 +160,8 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if any(loc in lower for loc in EXCLUDE_LOCATIONS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
