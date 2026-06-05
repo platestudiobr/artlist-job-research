@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,27 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx"]
+
+# English- and Portuguese-speaking country keywords; jobs that explicitly name
+# another region are discarded (remote posts with no location are kept).
+ALLOWED_LOCATIONS = [
+    "usa", "u.s.", "united states", "us-based", "us based",
+    "uk", "united kingdom", "england", "scotland", "ireland",
+    "canada", "canadian", "australia", "australian", "new zealand",
+    "south africa",
+    "brazil", "brasil", "portugal", "portuguese",
+    "remote", "worldwide", "global", "anywhere",
+]
+NON_ALLOWED_LOCATION_KW = [
+    "germany", "deutschland", "france", "paris", "spain", "españa",
+    "italy", "italia", "netherlands", "amsterdam", "poland", "polska",
+    "sweden", "stockholm", "norway", "oslo", "denmark", "copenhagen",
+    "japan", "tokyo", "korea", "seoul", "china", "beijing", "shanghai",
+    "russia", "moscow", "india", "mumbai", "bangalore",
+    "mexico", "argentina", "colombia", "chile",
+    "dubai", "uae", "singapore", "taiwan",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -137,11 +153,22 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 
 # ── filters ────────────────────────────────────────────────────────────────────
 
+def passes_location_filter(text: str) -> bool:
+    lower = text.lower()
+    # If a non-allowed location is explicitly mentioned, discard.
+    if any(loc in lower for loc in NON_ALLOWED_LOCATION_KW):
+        return False
+    # If an allowed location is mentioned OR no location hint at all, keep.
+    return True
+
+
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    return passes_location_filter(text)
 
 
 def is_yesterday(snowflake_id: str) -> bool:
