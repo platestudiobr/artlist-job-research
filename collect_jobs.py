@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,26 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games", "game studio", "gameplay", "gaming",
+    "vfx", "unreal", "animator",
+]
+
+# Locations/languages accepted (English and Portuguese speaking countries/regions)
+ALLOWED_LOCATIONS = [
+    "remote", "worldwide", "global", "anywhere",
+    # English-speaking
+    "usa", "us", "united states", "new york", "los angeles", "san francisco",
+    "chicago", "austin", "miami", "seattle", "boston", "atlanta",
+    "uk", "united kingdom", "london", "manchester", "edinburgh",
+    "canada", "toronto", "vancouver", "montreal",
+    "australia", "sydney", "melbourne",
+    "new zealand", "ireland", "south africa",
+    # Portuguese-speaking
+    "brazil", "brasil", "são paulo", "sao paulo", "rio de janeiro",
+    "belo horizonte", "curitiba", "porto alegre", "brasília", "brasilia",
+    "portugal", "lisbon", "lisboa", "porto",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -137,9 +152,31 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 
 # ── filters ────────────────────────────────────────────────────────────────────
 
+BLOCKED_LOCATIONS = [
+    # Spanish-speaking
+    "spain", "españa", "madrid", "barcelona", "mexico", "méxico",
+    "argentina", "buenos aires", "colombia", "chile", "peru", "venezuela",
+    # French-speaking
+    "france", "paris", "lyon",
+    # German-speaking
+    "germany", "deutschland", "berlin", "munich", "münchen", "austria", "switzerland",
+    # Italian
+    "italy", "italia", "rome", "milan", "milano",
+    # Nordic / other European
+    "netherlands", "amsterdam", "sweden", "stockholm", "norway", "oslo",
+    "denmark", "copenhagen", "finland", "helsinki",
+    # Asian
+    "japan", "tokyo", "korea", "seoul", "china", "beijing", "shanghai",
+    "india", "bangalore", "mumbai", "delhi",
+    # Other
+    "russia", "moscow", "poland", "warsaw", "ukraine",
+]
+
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if any(loc in lower for loc in BLOCKED_LOCATIONS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
