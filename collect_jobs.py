@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,41 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",
+]
+
+# Locations/languages that are NOT English or Portuguese speaking
+NON_EN_PT_LOCATIONS = [
+    "france", "french", "paris",
+    "germany", "german", "berlin", "munich",
+    "spain", "spanish", "madrid", "barcelona",
+    "italy", "italian", "milan", "rome",
+    "netherlands", "dutch", "amsterdam",
+    "japan", "japanese", "tokyo",
+    "korea", "korean", "seoul",
+    "china", "chinese", "beijing", "shanghai",
+    "mexico", "mexican",
+    "russia", "russian", "moscow",
+    "poland", "polish",
+    "sweden", "swedish", "stockholm",
+    "norway", "norwegian", "oslo",
+    "denmark", "danish", "copenhagen",
+    "finland", "finnish",
+    "switzerland", "swiss",
+    "austria", "vienna",
+    "turkey", "turkish", "istanbul",
+    "argentina", "buenos aires",
+    "colombia", "bogota",
+    "chile", "santiago",
+    "ukraine", "ukrainian",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -140,6 +170,8 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if any(loc in lower for loc in NON_EN_PT_LOCATIONS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
