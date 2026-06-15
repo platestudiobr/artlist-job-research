@@ -1,0 +1,48 @@
+{
+  "data_referencia": "2026-06-14",
+  "data_coleta": "2026-06-15",
+  "total_vagas": 5,
+  "vagas": [
+    {
+      "cargo": "👤 Senior 3D Artist at Gmass Hr Solutions Vietnam",
+      "empresa": "Gmass Hr Solutions Vietnam",
+      "apply_link": "https://www.linkedin.com/jobs/view/4427457610",
+      "descricao": "👤 Senior 3D Artist at Gmass Hr Solutions Vietnam | 🇻🇳 Vietnam • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-06-15"
+    },
+    {
+      "cargo": "👤 Rive Motion Designer at Rilla",
+      "empresa": "Rilla",
+      "apply_link": "https://jobs.ashbyhq.com/rilla/911f512f-cabc-4e4d-b238-906825d5e49d?utm_source=v2R06b6zkn",
+      "descricao": "👤 Rive Motion Designer at Rilla | 🇺🇸 United States • 🌎 Remote | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-06-15"
+    },
+    {
+      "cargo": "👤 Motion Designer at Jobbol",
+      "empresa": "Jobbol",
+      "apply_link": "https://www.jobbol.com.br/vaga/29385539071?utm_source=LinkedIn&utm_medium=direct&utm_campaign=LinkedIn&src=LinkedIn_JobSource",
+      "descricao": "👤 Motion Designer at Jobbol | 🇧🇷 Brazil • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-06-15"
+    },
+    {
+      "cargo": "👤 Rive Motion Designer at Rilla",
+      "empresa": "Rilla",
+      "apply_link": "https://jobs.ashbyhq.com/rilla/911f512f-cabc-4e4d-b238-906825d5e49d?utm_source=v2R06b6zkn",
+      "descricao": "👤 Rive Motion Designer at Rilla | 🇺🇸 United States • 🌎 Remote | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-06-15"
+    },
+    {
+      "cargo": "👤 Motion Designer at Jobbol",
+      "empresa": "Jobbol",
+      "apply_link": "https://www.jobbol.com.br/vaga/29385539071?utm_source=LinkedIn&utm_medium=direct&utm_campaign=LinkedIn&src=LinkedIn_JobSource",
+      "descricao": "👤 Motion Designer at Jobbol | 🇧🇷 Brazil • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "brazil-jobs",
+      "data_coleta": "2026-06-15"
+    }
+  ],
+  "erros": []
+}

@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,38 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",
+]
+
+# Locations where English or Portuguese is spoken
+ALLOWED_LOCATION_KEYWORDS = [
+    # English-speaking
+    "remote", "usa", "u.s.", "united states", "new york", "los angeles", "chicago",
+    "san francisco", "austin", "seattle", "boston", "london", "uk", "united kingdom",
+    "canada", "toronto", "vancouver", "montreal", "australia", "sydney", "melbourne",
+    "new zealand", "ireland", "south africa",
+    # Portuguese-speaking
+    "brazil", "brasil", "são paulo", "sao paulo", "rio de janeiro", "portugal", "lisboa",
+    "lisbon", "porto",
+    # No location = assume English (most Discord job posts are EN)
+]
+
+NON_EN_PT_LOCATIONS = [
+    "madrid", "barcelona", "spain", "españa", "france", "paris", "germany", "berlin",
+    "munich", "netherlands", "amsterdam", "sweden", "stockholm", "norway", "oslo",
+    "denmark", "copenhagen", "finland", "helsinki", "italy", "milan", "rome",
+    "japan", "tokyo", "china", "korea", "mexico", "argentina", "chile", "colombia",
+    "poland", "warsaw", "czech", "prague", "austria", "vienna", "switzerland", "zurich",
+    "vietnam", "hanoi", "ho chi minh", "india", "indonesia", "singapore", "malaysia",
+    "thailand", "bangkok", "philippines", "ukraine", "russia", "turkey", "dubai", "uae",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -141,7 +168,12 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    # Block jobs clearly based in non-English/non-Portuguese territories
+    if any(loc in lower for loc in NON_EN_PT_LOCATIONS):
+        return False
+    return True
 
 
 def is_yesterday(snowflake_id: str) -> bool:
