@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,39 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",  # excluded per task rules despite being in include list
+]
+
+# Languages/locations accepted
+ACCEPTED_LOCATION_HINTS = [
+    "remote", "us", "usa", "united states", "uk", "united kingdom", "canada",
+    "australia", "ireland", "new zealand", "brazil", "brasil", "portugal",
+    "global", "worldwide", "anywhere",
+]
+
+NON_ACCEPTED_COUNTRIES = [
+    "france", "germany", "spain", "italy", "netherlands", "sweden", "norway",
+    "denmark", "finland", "poland", "czech", "hungary", "romania", "ukraine",
+    "russia", "china", "japan", "korea", "india", "mexico", "argentina",
+    "colombia", "chile", "peru", "turkey", "israel", "saudi", "uae",
+    "singapore", "thailand", "indonesia", "philippines",
+]
+
+
+def is_english_or_portuguese_location(text: str) -> bool:
+    """Return True if job appears to be for an English or Portuguese speaking location."""
+    lower = text.lower()
+    # If explicitly a non-accepted country, reject
+    if any(c in lower for c in NON_ACCEPTED_COUNTRIES):
+        return False
+    return True
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -141,7 +169,11 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    if not is_english_or_portuguese_location(text):
+        return False
+    return True
 
 
 def is_yesterday(snowflake_id: str) -> bool:
