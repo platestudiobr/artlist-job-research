@@ -59,27 +59,61 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
-    "animator",
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",
+]
+
+# English/Portuguese-speaking country/region keywords to accept
+EN_PT_LOCATIONS = [
+    "remote", "worldwide", "global", "anywhere",
+    "usa", "united states", "us-based", "us only",
+    "uk", "united kingdom", "england", "scotland",
+    "canada", "australia", "new zealand", "ireland",
+    "brazil", "brasil", "são paulo", "rio de janeiro",
+    "portugal", "lisboa", "porto",
+    "south africa",
+]
+
+def is_en_pt_location(text: str) -> bool:
+    """Return True if text mentions an EN/PT location, or has no location clues at all."""
+    lower = text.lower()
+    # Non EN/PT region indicators → reject
+    non_en_pt = [
+        "france", "french", "paris", "germany", "berlin", "münchen",
+        "spain", "españa", "madrid", "barcelona", "italy", "italia",
+        "netherlands", "amsterdam", "sweden", "stockholm", "norway",
+        "oslo", "denmark", "copenhagen", "finland", "helsinki",
+        "japan", "tokyo", "korea", "china", "beijing", "shanghai",
+        "russia", "moscow", "ukraine", "poland", "warsaw",
+        "czech", "prague", "hungary", "budapest", "romania",
+        "turkey", "istanbul", "israel", "dubai", "uae",
+        "singapore", "indonesia", "thailand", "vietnam",
+        "arabic", "hebrew", "mandarin", "japanese",
+    ]
+    if any(loc in lower for loc in non_en_pt):
+        return False
+    return True
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -140,6 +174,8 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if not is_en_pt_location(text):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
