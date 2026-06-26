@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests as cffi
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,27 +59,41 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
-    "animator",
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games", "game studio", "gameplay", "gaming",
+    "vfx", "unreal", "animator",
+]
+
+# Localidades com inglês ou português como idioma oficial/principal
+ENGLISH_PORTUGUESE_KEYWORDS = [
+    # inglês
+    "united states", "usa", "u.s.a", "u.s.", " us ", "new york", "los angeles",
+    "san francisco", "chicago", "austin", "seattle", "remote",
+    "united kingdom", "uk", "u.k.", "london", "manchester", "edinburgh",
+    "canada", "toronto", "vancouver", "montreal",
+    "australia", "sydney", "melbourne",
+    "new zealand", "ireland", "south africa",
+    # português
+    "brasil", "brazil", "são paulo", "sao paulo", "rio de janeiro", "remote",
+    "portugal", "lisboa", "lisbon", "porto",
+    # termos neutros de idioma (remoto sem especificação = aceito)
+    "worldwide", "global", "anywhere", "fully remote", "100% remote",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +118,8 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
+SESSION.verify = "/root/.ccr/ca-bundle.crt"
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +134,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -137,11 +152,22 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 
 # ── filters ────────────────────────────────────────────────────────────────────
 
-def passes_filter(text: str) -> bool:
+def passes_location_filter(text: str, channel: str) -> bool:
+    """Accept only jobs in English- or Portuguese-speaking locations.
+    brazil-jobs channel is always accepted. Remote-only jobs are accepted."""
+    if channel == "brazil-jobs":
+        return True
+    lower = text.lower()
+    return any(kw in lower for kw in ENGLISH_PORTUGUESE_KEYWORDS)
+
+
+def passes_filter(text: str, channel: str = "") -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    return passes_location_filter(text, channel)
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -289,7 +315,7 @@ def collect() -> tuple[list[dict], list[dict]]:
                 for msg in batch:
                     count_read += 1
                     text = message_text(msg)
-                    if passes_filter(text):
+                    if passes_filter(text, ch_name):
                         count_kept += 1
                         results.append(extract_job(msg, ch_name))
                 break
@@ -297,7 +323,7 @@ def collect() -> tuple[list[dict], list[dict]]:
             for msg in batch:
                 count_read += 1
                 text = message_text(msg)
-                if passes_filter(text):
+                if passes_filter(text, ch_name):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 
