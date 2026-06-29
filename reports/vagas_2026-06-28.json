@@ -1,0 +1,97 @@
+{
+  "data_referencia": "2026-06-28",
+  "data_coleta": "2026-06-29",
+  "total_vagas": 0,
+  "vagas": [],
+  "mensagens_analisadas": [
+    {
+      "canal": "3d-jobs",
+      "cargo": "Junior 3D Artist",
+      "empresa": "3ddy",
+      "localizacao": "Netherlands",
+      "apply_link": "https://3dhype.com/index/vacatures/3019",
+      "motivo_exclusao": "Localidade não EN/PT (Netherlands)"
+    },
+    {
+      "canal": "3d-jobs",
+      "cargo": "Senior 3D Artist",
+      "empresa": "3ddy",
+      "localizacao": "Netherlands",
+      "apply_link": "https://3dhype.com/index/vacatures/3011",
+      "motivo_exclusao": "Localidade não EN/PT (Netherlands)"
+    },
+    {
+      "canal": "3d-jobs",
+      "cargo": "3D Artist",
+      "empresa": "3ddy",
+      "localizacao": "Netherlands",
+      "apply_link": "https://3dhype.com/index/vacatures/3010",
+      "motivo_exclusao": "Localidade não EN/PT (Netherlands)"
+    },
+    {
+      "canal": "3d-jobs",
+      "cargo": "3D Artist",
+      "empresa": "Eder Agency",
+      "localizacao": "Germany",
+      "apply_link": "https://join.com/companies/eder/16302562-3d-artist-m-w-d",
+      "motivo_exclusao": "Localidade não EN/PT (Germany)"
+    },
+    {
+      "canal": "motion-design-jobs",
+      "cargo": "Video Editor Motion Designer",
+      "empresa": "Bizneo Hr",
+      "localizacao": "Spain",
+      "apply_link": "https://www.linkedin.com/jobs/view/4433623318",
+      "motivo_exclusao": "Localidade não EN/PT (Spain)"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Storyboard Artist",
+      "empresa": "Makcomms",
+      "localizacao": "United States (Remote)",
+      "apply_link": "https://www.linkedin.com/jobs/view/4431053379",
+      "motivo_exclusao": "Cargo sem termos de inclusão"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Technical Artist",
+      "empresa": "Techtive Games",
+      "localizacao": "Germany (Remote)",
+      "apply_link": "https://join.com/companies/techtivegames/16348989-technical-artist",
+      "motivo_exclusao": "Termo excluído: 'games' (nome da empresa)"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Video Editor Motion Designer",
+      "empresa": "Bizneo Hr",
+      "localizacao": "Spain (Remote)",
+      "apply_link": "https://www.linkedin.com/jobs/view/4433623318",
+      "motivo_exclusao": "Localidade não EN/PT (Spain)"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Senior 3D Gameplay Animator",
+      "empresa": "Minimpire",
+      "localizacao": "Indonesia (Remote)",
+      "apply_link": "https://www.linkedin.com/jobs/view/4434280514",
+      "motivo_exclusao": "Termos excluídos: 'gameplay', 'animator'"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Senior VFX Artist",
+      "empresa": "Minimpire",
+      "localizacao": "Indonesia (Remote)",
+      "apply_link": "https://www.linkedin.com/jobs/view/4434265961",
+      "motivo_exclusao": "Termo excluído: 'vfx'"
+    },
+    {
+      "canal": "remote-jobs",
+      "cargo": "Mid-Level Senior VFX Artist",
+      "empresa": "Art Bully Productions",
+      "localizacao": "Serbia (Remote)",
+      "apply_link": "jobs@artbullyproductions.com",
+      "motivo_exclusao": "Termo excluído: 'vfx'"
+    }
+  ],
+  "erros": []
+}
