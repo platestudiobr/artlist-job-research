@@ -1,0 +1,97 @@
+{
+  "data_referencia": "2026-06-29",
+  "data_coleta": "2026-06-30",
+  "total_vagas": 8,
+  "vagas": [
+    {
+      "cargo": "Mid-Level Lighting Artist",
+      "empresa": "Black Shamrock / Virtuos",
+      "apply_link": "https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/job/2128/?utm_medium=jobboard&utm_source=linkedin",
+      "descricao": "Lighting Artist de nível mid em estúdio na Irlanda. On-Site em Dublin. Processo via Oracle Recruiting.",
+      "canal": "3d-jobs",
+      "localizacao": "Irlanda 🇮🇪 | On-Site",
+      "nivel": "Mid-Level",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Mid Lighting Artist",
+      "empresa": "The Embassy",
+      "apply_link": "https://theembassy.bamboohr.com/careers/50",
+      "descricao": "Lighting Artist mid-senior em estúdio canadense. Remoto aceito. Candidatura via BambooHR.",
+      "canal": "3d-jobs",
+      "localizacao": "Canadá 🇨🇦 | Remote",
+      "nivel": "Mid-Senior",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "3D Artist",
+      "empresa": "Rolling Ant",
+      "apply_link": "https://rollingant.com/?page=career#tab-1",
+      "descricao": "3D Artist on-site nos EUA. Candidatura direta pelo site da empresa.",
+      "canal": "3d-jobs",
+      "localizacao": "EUA 🇺🇸 | On-Site",
+      "nivel": "N/D",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Lead 3D Motion Designer",
+      "empresa": "Creos",
+      "apply_link": "https://creos.me/careers/lead-3d/",
+      "descricao": "Posição de liderança em Motion 3D nos EUA. On-site. Candidatura direta no site da Creos.",
+      "canal": "motion-design-jobs",
+      "localizacao": "EUA 🇺🇸 | On-Site",
+      "nivel": "Lead",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Motion Graphics Artist",
+      "empresa": "Adept Consulting Services Inc",
+      "apply_link": "https://www.linkedin.com/jobs/view/4434475525",
+      "descricao": "Motion Graphics Artist remoto para empresa nos EUA. Candidatura via LinkedIn.",
+      "canal": "motion-design-jobs",
+      "localizacao": "EUA 🇺🇸 | Remote",
+      "nivel": "N/D",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Video Editor / Motion Designer",
+      "empresa": "Multiply",
+      "apply_link": "https://www.linkedin.com/jobs/view/4434479530",
+      "descricao": "Motion Designer com perfil de editor de vídeo. Remoto no Reino Unido. Via LinkedIn.",
+      "canal": "motion-design-jobs",
+      "localizacao": "Reino Unido 🇬🇧 | Remote",
+      "nivel": "N/D",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Whisper",
+      "apply_link": "https://thewhispergroup.bamboohr.com/careers/284",
+      "descricao": "Senior Motion Designer on-site em Londres. Mid-Senior. Candidatura via BambooHR.",
+      "canal": "motion-design-jobs",
+      "localizacao": "Reino Unido 🇬🇧 | On-Site",
+      "nivel": "Mid-Senior",
+      "data_coleta": "2026-06-30"
+    },
+    {
+      "cargo": "Video Editor / Motion Designer",
+      "empresa": "Tempo (YC S23)",
+      "apply_link": "https://jobs.ashbyhq.com/Tempo/f847c8ad-4bca-4721-9f20-fee29fbd82c4/application?utm_source=5mWNBb87OL",
+      "descricao": "Motion Designer com edição de vídeo para startup acelerada pela YC. Remoto no Brasil. Via Ashby.",
+      "canal": "brazil-jobs",
+      "localizacao": "Brasil 🇧🇷 | Remote",
+      "nivel": "N/D",
+      "data_coleta": "2026-06-30"
+    }
+  ],
+  "filtros_aplicados": {
+    "canais": [
+      "3d-jobs",
+      "motion-design-jobs",
+      "remote-jobs",
+      "brazil-jobs"
+    ],
+    "localidades": "ingles e portugues apenas",
+    "excluidos": "games, game studio, gameplay, gaming, vfx, unreal, animator, links game-programmer"
+  }
+}
