@@ -1,0 +1,74 @@
+{
+  "data_referencia": "2026-07-01",
+  "data_coleta": "2026-07-02",
+  "canais_processados": ["3d-jobs", "motion-design-jobs", "remote-jobs", "brazil-jobs"],
+  "total_vagas": 7,
+  "vagas": [
+    {
+      "cargo": "Simulation Visualisation 3D Artist",
+      "empresa": "Rheinmetall",
+      "apply_link": "https://www.rheinmetall.com/de/job/simulation___visualisation_3d_artist/1087328?sType=LinkedIn",
+      "descricao": "United Kingdom | On-Site | Vaga publicada há 1 hora, primeira a se candidatar.",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "Freelance 3D Artist",
+      "empresa": "Inspire 3D Studio",
+      "apply_link": "https://www.linkedin.com/jobs/view/4432702682",
+      "descricao": "Brazil | Remote | Também publicada em #remote-jobs e #brazil-jobs.",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "Graphic Designer / Motion Designer",
+      "empresa": "Swagger Marketing",
+      "apply_link": "https://www.linkedin.com/jobs/view/4428083684",
+      "descricao": "United States | On-Site | Vaga publicada há 1 hora, primeira a se candidatar.",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "3D Motion Designer",
+      "empresa": "Collabera",
+      "apply_link": "https://collabera.com/job-description/?post=370339&refid=col_linkedin",
+      "descricao": "United States | On-Site | Faixa salarial: USD 80-85/hora.",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Work On",
+      "apply_link": "https://workon.pandape.infojobs.com.br/Detail/3456863?ov=6&xtor=AL-366332662&utm_source=linkedin&utm_medium=referral&utm_campaign=feed&utm_term=organic&utm_content=ats",
+      "descricao": "Brazil | On-Site | Também publicada em #brazil-jobs.",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "Video Motion Designer",
+      "empresa": "Cengage",
+      "apply_link": "https://cengage.wd5.myworkdayjobs.com/CengageNorthAmericaCareers/job/Ohio-USA/Video-Motion-Designer--REMOTE-_R2026-693?mode=job&iis=LinkedIn&iisn=LinkedIn",
+      "descricao": "United States (Ohio) | Listada como On-Site, título indica REMOTE.",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-02"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Figure",
+      "apply_link": "https://job-boards.greenhouse.io/figure/jobs/8612832002",
+      "descricao": "United States | Remote | Também publicada em #remote-jobs.",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-02"
+    }
+  ],
+  "excluidas_manualmente": [
+    {"cargo": "Lighting Artist", "empresa": "Gameloft Barcelona", "canal": "3d-jobs", "motivo": "Empresa é estúdio de jogos (Gameloft) — excluída pela regra de exclusão de games, mesmo sem correspondência literal de palavra-chave."},
+    {"cargo": "Intern 3D Artist", "empresa": "Kleeblatt Medien", "canal": "3d-jobs", "motivo": "Localidade Alemanha (idioma alemão) — não atende à regra de localidades em inglês/português."},
+    {"cargo": "3D Artist", "empresa": "Simpson Strongtie Vietnam", "canal": "3d-jobs", "motivo": "Localidade Vietnã (idioma vietnamita) — não atende à regra de localidades em inglês/português."},
+    {"cargo": "3D Artist Intern", "empresa": "Brightvoid Interactive Llc", "canal": "3d-jobs / remote-jobs", "motivo": "Localidade Turquia (idioma turco) — não atende à regra de localidades em inglês/português."},
+    {"cargo": "Mid Lookdev Artist", "empresa": "Omens Studios", "canal": "3d-jobs", "motivo": "Localidade Malásia (idioma malaio) — não atende à regra de localidades em inglês/português."},
+    {"cargo": "Motion Designer / 3D Artist", "empresa": "Yes Studio", "canal": "motion-design-jobs / remote-jobs", "motivo": "Localidade Argentina (idioma espanhol) — não atende à regra de localidades em inglês/português."},
+    {"cargo": "Video Editor / Motion Designer", "empresa": "Dineline", "canal": "motion-design-jobs / remote-jobs", "motivo": "Localidade Colômbia (idioma espanhol) — não atende à regra de localidades em inglês/português."}
+  ],
+  "erros": []
+}
