@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,10 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games", "game studio", "gameplay", "gaming",
+    "vfx", "unreal", "animator",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +103,14 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+CA_BUNDLE = "/root/.ccr/ca-bundle.crt"
+PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+SESSION = requests.Session()
+if PROXY:
+    SESSION.proxies = {"https": PROXY, "http": PROXY}
+if os.path.exists(CA_BUNDLE):
+    SESSION.verify = CA_BUNDLE
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +125,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")

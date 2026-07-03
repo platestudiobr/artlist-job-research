@@ -1,0 +1,105 @@
+{
+  "data_referencia": "2026-07-02",
+  "data_coleta": "2026-07-03",
+  "canais_processados": ["3d-jobs", "motion-design-jobs", "remote-jobs", "brazil-jobs"],
+  "total_mensagens_lidas": 73,
+  "total_apos_filtro_termos": 32,
+  "total_apos_dedup_e_localidade": 10,
+  "vagas": [
+    {
+      "cargo": "Intermediate 3D Artist",
+      "empresa": "Akima",
+      "apply_link": "https://careers.akima.com/jobs/24001?lang=en-us&iis=LinkedIn&mode=apply",
+      "descricao": "United States • On-site • Publicada ~1h atrás",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Simulation Visualisation 3D Artist",
+      "empresa": "Rheinmetall",
+      "apply_link": "https://www.rheinmetall.com/de/job/simulation___visualisation_3d_artist/1087328?sType=LinkedIn",
+      "descricao": "United Kingdom • On-site • Publicada ~1h atrás",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Sharkninja",
+      "apply_link": "https://careers.sharkninja.com/job/-/-/47204/97230013344?gh_src=4c950fc46us",
+      "descricao": "United States • On-site • Publicada ~1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Carve And Stitch",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435406727",
+      "descricao": "Australia • On-site • Publicada < 1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Digital Motion Designer",
+      "empresa": "Wpromote",
+      "apply_link": "https://www.linkedin.com/jobs/view/4436386976",
+      "descricao": "United States • Remoto • Publicada < 1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Profound",
+      "apply_link": "https://www.tryprofound.com/careers/7f22fa95-3fc6-4920-9d0a-8237f875de4b",
+      "descricao": "United States • On-site • Publicada < 1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Junior Motion Designer",
+      "empresa": "Kulin",
+      "apply_link": "https://www.linkedin.com/jobs/view/4436387006",
+      "descricao": "Canada • Remoto • Nível Pleno-Sênior • Publicada ~1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "7seventy Recruiting",
+      "apply_link": "https://careers.7seventy.net/7job/826-lkdn-699-remote-united-states-motion-designer?utm_source=leotop",
+      "descricao": "United States • Remoto • USD 34.81–48.08/hora • Nível Pleno-Sênior • Publicada < 1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Eversana Intouch",
+      "apply_link": "https://jobs.smartrecruiters.com/EVERSANA1/744000135528369-motion-graphics-designer",
+      "descricao": "United States • Remoto • USD 66.950–97.000/ano • Nível Entry-level • Publicada ~1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "New Engen",
+      "apply_link": "https://grnh.se/5wk7onr19us?gh_src=097d7e1b4us&gh_src=a2d879a93us&gh_src=d2f749903us&gh_src=8efdd41d3us&t=3253f722teu",
+      "descricao": "United States • Remoto • Nível Pleno-Sênior • Publicada < 1h atrás",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-03"
+    }
+  ],
+  "descartadas": [
+    {"cargo": "Lighting Artist", "empresa": "Gameloft Barcelona", "motivo": "empresa e estudio de games (exclusao obrigatoria)"},
+    {"cargo": "3D Artist Intern", "empresa": "Fxmedia Fxmweb", "motivo": "localidade Indonesia - idioma nao ingles/portugues"},
+    {"cargo": "3D Artist Visualiser", "empresa": "S Archetype", "motivo": "localidade Grecia - idioma nao ingles/portugues"},
+    {"cargo": "3D Artist", "empresa": "Simpson Strongtie Vietnam", "motivo": "localidade Vietna - idioma nao ingles/portugues"},
+    {"cargo": "Intern 3D Artist", "empresa": "Kleeblatt Medien", "motivo": "localidade Alemanha - idioma nao ingles/portugues"},
+    {"cargo": "Motion Designer", "empresa": "Hubfit", "motivo": "localidade Emirados Arabes - idioma nao ingles/portugues"},
+    {"cargo": "Visual Motion Designer", "empresa": "Ares Interactive Inc", "motivo": "localidade Alemanha - idioma nao ingles/portugues"},
+    {"cargo": "Video Motion Designer", "empresa": "Swisscom", "motivo": "localidade Suica - idioma nao ingles/portugues"},
+    {"cargo": "Motion Designer", "empresa": "Kajae", "motivo": "localidade Mexico - idioma nao ingles/portugues"},
+    {"cargo": "Illustrator And Motion Designer", "empresa": "Squad", "motivo": "localidade Polonia - idioma nao ingles/portugues"},
+    {"cargo": "Video Motion Designer", "empresa": "Swisscom Business", "motivo": "localidade Suica - idioma nao ingles/portugues (duplicata)"},
+    {"cargo": "Motion Designer Video Editor", "empresa": "Zenitblau", "motivo": "localidade Austria - idioma nao ingles/portugues"}
+  ],
+  "canais_sem_vagas": ["brazil-jobs (nenhuma mensagem relevante ontem)"]
+}
