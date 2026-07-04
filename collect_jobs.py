@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests as cffi
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,64 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",
+]
+
+# Known game studios/publishers whose postings don't always literally say
+# "game"/"gaming" in the message text (rule 2.4 exclusion by industry, not just keyword).
+GAME_STUDIO_NAMES = [
+    "people can fly", "wildlife studios", "gameloft", "supercell", "scopely",
+    "epic games", "zenimax", "respawn entertainment", "wargaming",
+    "embark studios", "goodgame studios", "voldex", "playstudios",
+    "second dinner", "turtle rock studios", "blackbird interactive",
+    "torn banner studios", "odd meter", "rollic", "paxie games",
+    "spektra games", "retrostyle games", "alkame games", "fusebox games",
+    "prota games", "onlyplay", "minimpire", "gamebreaking studios",
+    "indie games startup", "bahuzu games", "pocket worlds",
+]
+
+# Locations whose primary language is neither English nor Portuguese —
+# jobs explicitly tied to one of these are dropped (rule 2.4).
+NON_EN_PT_LOCATION_TERMS = [
+    "germany", "berlin", "münchen", "munich", "frankfurt",
+    "france", "paris",
+    "spain", "madrid", "barcelona",
+    "italy", "milan", "rome",
+    "netherlands", "amsterdam",
+    "poland", "warsaw",
+    "sweden", "stockholm",
+    "norway", "oslo",
+    "denmark", "copenhagen",
+    "finland", "helsinki",
+    "russia", "moscow",
+    "china", "beijing", "shanghai",
+    "japan", "tokyo",
+    "south korea", "seoul",
+    "mexico", "ciudad de mexico",
+    "argentina", "buenos aires",
+    "colombia", "bogota",
+    "chile", "santiago",
+    "turkey", "istanbul",
+    "india", "bangalore", "mumbai", "delhi",
+    "vietnam", "hanoi",
+    "indonesia", "jakarta",
+    "thailand", "bangkok",
+    "ukraine", "kyiv",
+    "romania", "bucharest",
+    "czech republic", "prague",
+    "austria", "vienna",
+    "switzerland", "zurich", "geneva",
+    "belgium", "brussels",
+    "israel", "tel aviv",
+    "united arab emirates", "dubai", "abu dhabi",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +157,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +172,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -140,6 +193,10 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if any(studio in lower for studio in GAME_STUDIO_NAMES):
+        return False
+    if any(loc in lower for loc in NON_EN_PT_LOCATION_TERMS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
@@ -187,13 +244,18 @@ def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    heading = re.sub(r"^[^\w]+", "", first_lines[0]).strip() if first_lines else ""
 
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
-    )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    title_company = re.split(r"\s+at\s+", heading, maxsplit=1)
+    if len(title_company) == 2:
+        cargo, empresa = title_company[0][:120], title_company[1][:80]
+    else:
+        cargo = heading[:120] or "N/D"
+        empresa_match = re.search(
+            r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
+            text,
+        )
+        empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
 
     return {
         "cargo": cargo,
@@ -258,12 +320,15 @@ def collect() -> tuple[list[dict], list[dict]]:
         print(f"[→] #{ch_name} (ID: {ch_id}) — mensagens de {YESTERDAY}…")
 
         count_read = count_kept = 0
-        last_id = None
+        before_id = None
+        done = False
 
-        while True:
-            params: dict[str, str] = {"limit": "100", "after": AFTER_SNOWFLAKE}
-            if last_id:
-                params["after"] = last_id
+        # Discord returns messages newest-first. Paginate backward with
+        # "before" until we've passed the start of yesterday's window.
+        while not done:
+            params: dict[str, str] = {"limit": "100"}
+            if before_id:
+                params["before"] = before_id
 
             batch = api_get(f"/channels/{ch_id}/messages", params=params)
 
@@ -275,36 +340,23 @@ def collect() -> tuple[list[dict], list[dict]]:
             if not batch:
                 break
 
-            # Discord returns newest-first; filter to yesterday only
-            batch_yesterday = [
-                m for m in batch
-                if is_yesterday(m["id"]) and int(m["id"]) < int(BEFORE_SNOWFLAKE)
-            ]
-
-            # If oldest message in batch is already before yesterday, stop
-            oldest_in_batch = min(int(m["id"]) for m in batch)
-            if oldest_in_batch < int(AFTER_SNOWFLAKE):
-                # We've gone before our window — process what's in window and stop
-                batch = [m for m in batch if int(m["id"]) >= int(AFTER_SNOWFLAKE)]
-                for msg in batch:
-                    count_read += 1
-                    text = message_text(msg)
-                    if passes_filter(text):
-                        count_kept += 1
-                        results.append(extract_job(msg, ch_name))
-                break
-
             for msg in batch:
+                msg_id = int(msg["id"])
+                if msg_id >= int(BEFORE_SNOWFLAKE):
+                    continue  # still today (or future) — skip forward
+                if msg_id < int(AFTER_SNOWFLAKE):
+                    done = True
+                    break
                 count_read += 1
                 text = message_text(msg)
                 if passes_filter(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 
+            before_id = batch[-1]["id"]  # oldest id in this page
+
             if len(batch) < 100:
                 break
-
-            last_id = max(m["id"] for m in batch)
             time.sleep(0.3)  # gentle rate-limit buffer
 
         print(f"    lidas={count_read}  aceitas={count_kept}")

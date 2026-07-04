@@ -1,0 +1,32 @@
+{
+  "data_referencia": "2026-07-03",
+  "data_coleta": "2026-07-04",
+  "total_vagas": 3,
+  "vagas": [
+    {
+      "cargo": "Video Editor Motion Designer",
+      "empresa": "Boundless Creative",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435467096",
+      "descricao": "👤 Video Editor Motion Designer at Boundless Creative | 🇺🇸 United States • 🌎 On-Site | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-04"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Sharkninja",
+      "apply_link": "https://careers.sharkninja.com/job/-/-/47204/97230013344?gh_src=4c950fc46us",
+      "descricao": "👤 Motion Designer at Sharkninja | 🇺🇸 United States • 🌎 On-Site | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-04"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Carve And Stitch",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435406727",
+      "descricao": "👤 Motion Designer at Carve And Stitch | 🇦🇺 Australia • 🌎 On-Site | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-04"
+    }
+  ],
+  "erros": []
+}
