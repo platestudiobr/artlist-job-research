@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,83 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Locales whose primary language is English or Portuguese (ETAPA 1 rule: "Somente
+# vagas para localidades que falam ingles e portugues"). Specific EN/PT-speaking
+# countries below OVERRIDE a disallowed match (dual-location postings). Generic
+# "remote"/"worldwide" wording does NOT override a pinned disallowed country —
+# a "Remote (Kyrgyzstan)" posting still requires being based in Kyrgyzstan.
+ALLOWED_LOCALE_TERMS = [
+    "usa", "u.s.", "united states", "uk", "united kingdom", "england",
+    "canada", "australia", "new zealand", "ireland", "scotland", "wales",
+    "brazil", "brasil", "portugal", "south africa", "nigeria", "ghana",
+    "kenya", "uganda", "angola", "mozambique", "cabo verde", "cape verde",
+    "guinea-bissau", "mauritius", "zimbabwe", "zambia", "malta", "jamaica",
+    "trinidad and tobago", "barbados", "bahamas", "guyana", "belize",
+    "timor-leste",
+]
+
+# Countries whose primary/official language is neither English nor Portuguese —
+# generated from pycountry's full country list minus ALLOWED_LOCALE_TERMS, plus
+# common colloquial aliases for ISO names that use "X, Y of Z" phrasing.
+# Presence of one of these (without an allowed term also present) disqualifies
+# the posting per the ETAPA 1 rule.
+DISALLOWED_LOCALE_TERMS = [
+    "afghanistan", "albania", "algeria", "american samoa", "andorra", "anguilla",
+    "antarctica", "antigua and barbuda", "argentina", "armenia", "aruba",
+    "austria", "azerbaijan", "bahrain", "bangladesh", "belarus", "belgium",
+    "benin", "bermuda", "bhutan", "bolivia", "bonaire, sint eustatius and saba",
+    "bosnia and herzegovina", "botswana", "bouvet island",
+    "british indian ocean territory", "brunei", "bulgaria", "burkina faso",
+    "burundi", "cambodia", "cameroon", "cayman islands",
+    "central african republic", "chad", "chile", "china", "christmas island",
+    "cocos (keeling) islands", "colombia", "comoros", "congo", "cook islands",
+    "costa rica", "croatia", "cuba", "curaçao", "cyprus", "czechia",
+    "czech republic", "côte d'ivoire", "ivory coast", "denmark", "djibouti",
+    "dominica", "dominican republic", "ecuador", "egypt", "el salvador",
+    "equatorial guinea", "eritrea", "estonia", "eswatini", "ethiopia",
+    "falkland islands", "faroe islands", "fiji", "finland", "france",
+    "french guiana", "french polynesia", "french southern territories",
+    "gabon", "gambia", "georgia", "germany", "gibraltar", "greece",
+    "greenland", "grenada", "guadeloupe", "guam", "guatemala", "guernsey",
+    "guinea", "haiti", "heard island", "vatican", "honduras", "hong kong",
+    "hungary", "iceland", "india", "indonesia", "iran", "iraq", "isle of man",
+    "israel", "italy", "japan", "jersey", "jordan", "kazakhstan", "kiribati",
+    "north korea", "south korea", "korea", "kuwait", "kyrgyzstan", "laos",
+    "latvia", "lebanon", "lesotho", "liberia", "libya", "liechtenstein",
+    "lithuania", "luxembourg", "macao", "macau", "madagascar", "malawi",
+    "malaysia", "maldives", "mali", "marshall islands", "martinique",
+    "mauritania", "mayotte", "mexico", "micronesia", "moldova", "monaco",
+    "mongolia", "montenegro", "montserrat", "morocco", "myanmar", "namibia",
+    "nauru", "nepal", "netherlands", "new caledonia", "nicaragua", "niger",
+    "niue", "norfolk island", "north macedonia", "northern mariana islands",
+    "norway", "oman", "pakistan", "palau", "palestine", "panama",
+    "papua new guinea", "paraguay", "peru", "philippines", "pitcairn",
+    "poland", "puerto rico", "qatar", "romania", "russia", "rwanda",
+    "réunion", "saint barthélemy", "saint helena", "saint kitts and nevis",
+    "saint lucia", "saint martin", "saint pierre and miquelon",
+    "saint vincent and the grenadines", "samoa", "san marino",
+    "sao tome and principe", "saudi arabia", "senegal", "serbia",
+    "seychelles", "sierra leone", "singapore", "sint maarten", "slovakia",
+    "slovenia", "solomon islands", "somalia", "south sudan", "spain",
+    "sri lanka", "sudan", "suriname", "svalbard and jan mayen", "sweden",
+    "switzerland", "syria", "taiwan", "tajikistan", "tanzania", "thailand",
+    "togo", "tokelau", "tonga", "tunisia", "turkmenistan",
+    "turks and caicos islands", "tuvalu", "türkiye", "turkey", "ukraine",
+    "united arab emirates", "uae", "dubai", "uruguay", "uzbekistan",
+    "vanuatu", "venezuela", "vietnam", "viet nam", "wallis and futuna",
+    "western sahara", "yemen", "åland islands",
+]
+
+
+def passes_locale_filter(text: str) -> bool:
+    lower = text.lower()
+    has_allowed = any(term in lower for term in ALLOWED_LOCALE_TERMS)
+    has_disallowed = any(term in lower for term in DISALLOWED_LOCALE_TERMS)
+    if has_disallowed and not has_allowed:
+        return False
+    return True
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +176,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -141,7 +213,9 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    return passes_locale_filter(text)
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -180,20 +254,31 @@ def extract_link(text: str) -> str:
 def build_summary(text: str) -> str:
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     lines = [l for l in lines if not re.match(r"^https?://\S+$", l)]
+    lines = [strip_leading_emoji(l) for l in lines]
     return " | ".join(lines[:3])
+
+
+def strip_leading_emoji(s: str) -> str:
+    return re.sub(r"^[^\w(]+\s*", "", s).strip()
 
 
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    title_line = strip_leading_emoji(first_lines[0]) if first_lines else "N/D"
 
     empresa_match = re.search(
         r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
+        title_line,
     )
     empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+
+    cargo = title_line
+    if empresa_match:
+        cargo = title_line[: empresa_match.start()].strip()
+        cargo = re.sub(r"\s+(?:at|@|with|for)$", "", cargo, flags=re.IGNORECASE).strip()
+    cargo = (cargo or title_line)[:120]
 
     return {
         "cargo": cargo,
@@ -275,33 +360,19 @@ def collect() -> tuple[list[dict], list[dict]]:
             if not batch:
                 break
 
-            # Discord returns newest-first; filter to yesterday only
-            batch_yesterday = [
-                m for m in batch
-                if is_yesterday(m["id"]) and int(m["id"]) < int(BEFORE_SNOWFLAKE)
-            ]
-
-            # If oldest message in batch is already before yesterday, stop
-            oldest_in_batch = min(int(m["id"]) for m in batch)
-            if oldest_in_batch < int(AFTER_SNOWFLAKE):
-                # We've gone before our window — process what's in window and stop
-                batch = [m for m in batch if int(m["id"]) >= int(AFTER_SNOWFLAKE)]
-                for msg in batch:
-                    count_read += 1
-                    text = message_text(msg)
-                    if passes_filter(text):
-                        count_kept += 1
-                        results.append(extract_job(msg, ch_name))
-                break
-
-            for msg in batch:
+            # "after" param only bounds the lower edge; always re-check both
+            # bounds here so messages from today (or earlier) never leak in,
+            # regardless of whether this batch triggers pagination.
+            in_window = [m for m in batch if is_yesterday(m["id"])]
+            for msg in in_window:
                 count_read += 1
                 text = message_text(msg)
                 if passes_filter(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 
-            if len(batch) < 100:
+            oldest_in_batch = min(int(m["id"]) for m in batch)
+            if oldest_in_batch < int(AFTER_SNOWFLAKE) or len(batch) < 100:
                 break
 
             last_id = max(m["id"] for m in batch)

@@ -1,0 +1,40 @@
+{
+  "data_referencia": "2026-07-04",
+  "data_coleta": "2026-07-05",
+  "total_vagas": 4,
+  "vagas": [
+    {
+      "cargo": "Visual Motion Designer",
+      "empresa": "Ares Interactive Inc",
+      "apply_link": "https://ats.rippling.com/ares-interactive-careers/jobs/4c112415-6ffd-4a7b-a6e3-70b566260c09?jobSite=LinkedIn",
+      "descricao": "Visual Motion Designer at Ares Interactive Inc | United States • 🌎 Remote | 18 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-05"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Hire Feed",
+      "apply_link": "https://jobs.micro1.ai/post/e22e6e0d-be70-4b2f-91d1-4e55aa67ef6d?referralCode=e91c9585-63ad-45aa-9820-d63708190a83&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "descricao": "Motion Graphics Designer at Hire Feed | European Union • 🌎 Remote • 📊 Associate | 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-05"
+    },
+    {
+      "cargo": "Visual Motion Designer",
+      "empresa": "Ares Interactive Inc",
+      "apply_link": "https://ats.rippling.com/ares-interactive-careers/jobs/4c112415-6ffd-4a7b-a6e3-70b566260c09?jobSite=LinkedIn",
+      "descricao": "Visual Motion Designer at Ares Interactive Inc | United States • 🌎 Remote | 18 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-05"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Hire Feed",
+      "apply_link": "https://jobs.micro1.ai/post/e22e6e0d-be70-4b2f-91d1-4e55aa67ef6d?referralCode=e91c9585-63ad-45aa-9820-d63708190a83&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "descricao": "Motion Graphics Designer at Hire Feed | European Union • 🌎 Remote • 📊 Associate | 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-05"
+    }
+  ],
+  "erros": []
+}
