@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,34 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Best-effort heuristic: only keep jobs for locations where English or
+# Portuguese is spoken. Default allow (covers remote/unspecified); block
+# only when a location clearly outside that set is named.
+ALLOWED_LOCATION_HINTS = [
+    "remote", "worldwide", "anywhere", "global", "hybrid",
+    "usa", "u.s.", "united states", "us-based", "uk", "united kingdom",
+    "england", "scotland", "wales", "canada", "australia", "new zealand",
+    "ireland", "los angeles", "new york", "london", "toronto", "vancouver",
+    "sydney", "melbourne", "brazil", "brasil", "portugal", "lisbon", "lisboa",
+    "sao paulo", "são paulo", "rio de janeiro",
+]
+
+BLOCKED_LOCATION_HINTS = [
+    "germany", "france", "spain", "italy", "netherlands", "poland", "sweden",
+    "norway", "denmark", "finland", "japan", "korea", "china", "india",
+    "mexico", "argentina", "chile", "colombia", "peru", "russia", "ukraine",
+    "romania", "hungary", "czech", "austria", "switzerland", "belgium",
+    "vietnam", "philippines", "indonesia", "thailand", "singapore",
+    "malaysia", "turkey", "israel", "egypt", "morocco", "nigeria",
+    "european union",  # multi-language region tag, not itself EN/PT-speaking
+]
+
+
+def location_allowed(text: str) -> bool:
+    lower = text.lower()
+    return not any(b in lower for b in BLOCKED_LOCATION_HINTS)
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +127,8 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+SESSION = cffi.Session(proxies={"https": PROXY} if PROXY else None)
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -186,14 +210,22 @@ def build_summary(text: str) -> str:
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
-
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    first_line = first_lines[0] if first_lines else ""
+    # Strip leading emoji/pictographic markers (e.g. "👤 ") from bot-formatted posts
+    first_line = re.sub(r"^[^\w(]+", "", first_line).strip()
 
     empresa_match = re.search(
         r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
         text,
     )
     empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+
+    title_match = None
+    if empresa != "N/D":
+        title_match = re.match(
+            r"^(.*?)\s+(?:at|@|with|for)\s+" + re.escape(empresa), first_line
+        )
+    cargo = (title_match.group(1).strip() if title_match else first_line)[:120] or "N/D"
 
     return {
         "cargo": cargo,
@@ -289,7 +321,7 @@ def collect() -> tuple[list[dict], list[dict]]:
                 for msg in batch:
                     count_read += 1
                     text = message_text(msg)
-                    if passes_filter(text):
+                    if passes_filter(text) and location_allowed(text):
                         count_kept += 1
                         results.append(extract_job(msg, ch_name))
                 break
@@ -297,7 +329,7 @@ def collect() -> tuple[list[dict], list[dict]]:
             for msg in batch:
                 count_read += 1
                 text = message_text(msg)
-                if passes_filter(text):
+                if passes_filter(text) and location_allowed(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 

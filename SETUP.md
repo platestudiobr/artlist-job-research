@@ -74,19 +74,27 @@ Os relatórios são salvos em `reports/`:
 | Canal | Descrição |
 |-------|-----------|
 | `#3d-jobs` | Vagas de 3D em geral |
-| `#vfx-jobs` | Vagas de VFX |
 | `#motion-design-jobs` | Vagas de Motion Design |
 | `#remote-jobs` | Vagas remotas |
-| `#us-jobs` | Vagas nos EUA |
-| `#eu-jobs` | Vagas na Europa |
-| `#3d-us-jobs` | Vagas de 3D nos EUA |
+| `#brazil-jobs` | Vagas no Brasil |
 
 ## Termos de inclusão
 
-- motion designer, 3d motion designer, 3d artist, vfx artist
+- motion designer, 3d motion designer, 3d artist
 - lighting artist, look development, lookdev
 - animator, motion graphics
 
 ## Termos de exclusão
 
-- games, game studio, gaming
+- games, game studio, gameplay, gaming, vfx, unreal, animator
+
+> Nota: "animator" aparece tanto na inclusão quanto na exclusão (conforme
+> especificação recebida). A exclusão tem prioridade, então vagas que citam
+> "animator" são descartadas mesmo quando também citam outro termo de
+> inclusão.
+
+## Filtro de localidade
+
+Mantém apenas vagas remotas/sem localidade especificada ou com localidade em
+país de língua inglesa/portuguesa. Vagas que citam explicitamente países de
+outros idiomas (ex.: Alemanha, França, Japão, etc.) são descartadas.

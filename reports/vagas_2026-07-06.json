@@ -1,0 +1,56 @@
+{
+  "data_referencia": "2026-07-06",
+  "data_coleta": "2026-07-07",
+  "total_vagas": 6,
+  "vagas": [
+    {
+      "cargo": "3D Artist",
+      "empresa": "Robert Half",
+      "apply_link": "https://www.linkedin.com/jobs/view/4436223788",
+      "descricao": "👤 3D Artist at Robert Half | 🇨🇦 Canada • 🌎 On-Site • 💵  50,000 CAD to 55,000 CAD per year • 📊 Associate | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-07"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Conexess Group",
+      "apply_link": "https://www.linkedin.com/jobs/view/4437196709",
+      "descricao": "👤 Senior Motion Designer at Conexess Group | 🇺🇸 United States • 🌎 Remote • 📊 Entry level | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-07"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Hire Feed",
+      "apply_link": "https://jobs.micro1.ai/post/e22e6e0d-be70-4b2f-91d1-4e55aa67ef6d?referralCode=e91c9585-63ad-45aa-9820-d63708190a83&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "descricao": "👤 Motion Graphics Designer at Hire Feed | 🇺🇸 United States • 🌎 Remote • 💵  15 USD to 65 USD per hour • 📊 Associate | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-07"
+    },
+    {
+      "cargo": "Ui/Ux Motion Graphics Designer",
+      "empresa": "Tirzok Pvt Ltd",
+      "apply_link": "https://nextjobz.com.bd/linkedin-job-apply/IJOB202647930?src=Linkedin",
+      "descricao": "👤 Ui/Ux Motion Graphics Designer at Tirzok Pvt Ltd | 🇺🇸 United States • 🌎 On-Site | 📅 22 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-07"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Conexess Group",
+      "apply_link": "https://www.linkedin.com/jobs/view/4437196709",
+      "descricao": "👤 Senior Motion Designer at Conexess Group | 🇺🇸 United States • 🌎 Remote • 📊 Entry level | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-07"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Hire Feed",
+      "apply_link": "https://jobs.micro1.ai/post/e22e6e0d-be70-4b2f-91d1-4e55aa67ef6d?referralCode=e91c9585-63ad-45aa-9820-d63708190a83&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "descricao": "👤 Motion Graphics Designer at Hire Feed | 🇺🇸 United States • 🌎 Remote • 💵  15 USD to 65 USD per hour • 📊 Associate | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-07"
+    }
+  ],
+  "erros": []
+}
