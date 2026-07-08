@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,16 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Studio names that are game companies but don't literally contain an EXCLUDE_TERM.
+KNOWN_GAME_STUDIOS = ["rockstar", "artifex mundi"]
+
+# Locations where English or Portuguese is the primary working language.
+ALLOWED_LOCALES = [
+    "united states", "united kingdom", "canada", "australia", "ireland",
+    "new zealand", "brazil", "portugal", "south africa",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +109,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = requests.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +124,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -141,7 +146,11 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if any(studio in lower for studio in KNOWN_GAME_STUDIOS):
+        return False
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    return any(locale in lower for locale in ALLOWED_LOCALES)
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -187,13 +196,16 @@ def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    header = first_lines[0][:160] if first_lines else "N/D"
+    header = re.sub(r"^[^\w]*", "", header).strip()  # drop leading emoji/pictograph
 
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
-    )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    title_company = re.match(r"^(.*?)\s+(?:at|@|with|for)\s+(.+)$", header)
+    if title_company:
+        cargo = title_company.group(1).strip()[:120]
+        empresa = title_company.group(2).strip()[:80]
+    else:
+        cargo = header[:120] or "N/D"
+        empresa = "N/D"
 
     return {
         "cargo": cargo,
@@ -275,31 +287,22 @@ def collect() -> tuple[list[dict], list[dict]]:
             if not batch:
                 break
 
-            # Discord returns newest-first; filter to yesterday only
-            batch_yesterday = [
+            # Discord returns newest-first; keep only messages strictly inside
+            # the [AFTER_SNOWFLAKE, BEFORE_SNOWFLAKE) window (i.e. yesterday).
+            in_window = [
                 m for m in batch
-                if is_yesterday(m["id"]) and int(m["id"]) < int(BEFORE_SNOWFLAKE)
+                if int(AFTER_SNOWFLAKE) <= int(m["id"]) < int(BEFORE_SNOWFLAKE)
             ]
-
-            # If oldest message in batch is already before yesterday, stop
-            oldest_in_batch = min(int(m["id"]) for m in batch)
-            if oldest_in_batch < int(AFTER_SNOWFLAKE):
-                # We've gone before our window — process what's in window and stop
-                batch = [m for m in batch if int(m["id"]) >= int(AFTER_SNOWFLAKE)]
-                for msg in batch:
-                    count_read += 1
-                    text = message_text(msg)
-                    if passes_filter(text):
-                        count_kept += 1
-                        results.append(extract_job(msg, ch_name))
-                break
-
-            for msg in batch:
+            for msg in in_window:
                 count_read += 1
                 text = message_text(msg)
                 if passes_filter(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
+
+            oldest_in_batch = min(int(m["id"]) for m in batch)
+            if oldest_in_batch < int(AFTER_SNOWFLAKE):
+                break
 
             if len(batch) < 100:
                 break

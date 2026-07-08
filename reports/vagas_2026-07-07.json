@@ -1,0 +1,40 @@
+{
+  "data_referencia": "2026-07-07",
+  "data_coleta": "2026-07-08",
+  "total_vagas": 4,
+  "vagas": [
+    {
+      "cargo": "Mid-Level Motion Designer",
+      "empresa": "Mindlance",
+      "apply_link": "https://www.linkedin.com/jobs/view/4437879121",
+      "descricao": "👤 Mid-Level Motion Designer at Mindlance | 🇺🇸 United States • 🌎 On-Site • 💵  40 USD to 45 USD per hour • 📊 Mid-Senior level | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-08"
+    },
+    {
+      "cargo": "Senior Video Editor Motion Designer",
+      "empresa": "Syndicatebleu",
+      "apply_link": "https://www.linkedin.com/jobs/view/4436846227",
+      "descricao": "👤 Senior Video Editor Motion Designer at Syndicatebleu | 🇺🇸 United States • 🌎 Remote • 📊 Mid-Senior level | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-08"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Precis",
+      "apply_link": "https://precisdigital.teamtailor.com/jobs/8032340-senior-motion-designer?utm_source=LinkedIn",
+      "descricao": "👤 Senior Motion Designer at Precis | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 Less than 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-08"
+    },
+    {
+      "cargo": "Senior Video Editor Motion Designer",
+      "empresa": "Syndicatebleu",
+      "apply_link": "https://www.linkedin.com/jobs/view/4436846227",
+      "descricao": "👤 Senior Video Editor Motion Designer at Syndicatebleu | 🇺🇸 United States • 🌎 Remote • 📊 Mid-Senior level | 📅 1 hour ago • 🔥 Be the first to apply!",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-08"
+    }
+  ],
+  "erros": []
+}
