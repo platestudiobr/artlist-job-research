@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests as cffi
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,45 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games", "game studio", "gameplay", "gaming",
+    "vfx", "unreal", "animator",
+]
+
+# Locales where English or Portuguese is a primary language.
+# A job is dropped only if it explicitly names a location outside this set.
+NON_EN_PT_LOCATION_TERMS = [
+    "germany", "deutschland", "berlin", "munich",
+    "austria", "österreich", "vienna",
+    "european union",  # too ambiguous to confirm an EN/PT-speaking locale
+    "france", "paris", "french only",
+    "spain", "españa", "madrid", "barcelona",
+    "italy", "italia", "milan", "rome",
+    "netherlands", "nederland", "amsterdam",
+    "poland", "polska", "warsaw",
+    "sweden", "stockholm", "norway", "oslo", "denmark", "copenhagen", "finland", "helsinki",
+    "russia", "moscow",
+    "china", "beijing", "shanghai",
+    "japan", "tokyo",
+    "korea", "seoul",
+    "india", "bangalore", "mumbai", "delhi",
+    "mexico", "méxico", "cdmx",
+    "argentina", "buenos aires",
+    "chile", "santiago",
+    "colombia", "bogota", "bogotá",
+    "turkey", "istanbul",
+    "israel", "tel aviv",
+    "greece", "athens",
+    "vietnam", "hanoi",
+    "thailand", "bangkok",
+    "indonesia", "jakarta",
+    "ukraine", "kyiv",
+]
+
+
+def passes_location(text: str) -> bool:
+    lower = text.lower()
+    return not any(loc in lower for loc in NON_EN_PT_LOCATION_TERMS)
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +138,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +153,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify="/root/.ccr/ca-bundle.crt")
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -188,12 +222,20 @@ def extract_job(msg: dict, channel_name: str) -> dict:
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
     cargo = first_lines[0][:120] if first_lines else "N/D"
+    cargo = re.sub(r"^\S{1,2}\s+", "", cargo) if re.match(r"^\W", cargo) else cargo
 
     empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
+        r"(?:at|@|with|for)\s+([A-Z0-9][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
         text,
     )
     empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+
+    if empresa != "N/D":
+        cargo = re.sub(
+            r"\s+(?:at|@|with|for)\s+" + re.escape(empresa) + r"\s*$",
+            "",
+            cargo,
+        ).strip()
 
     return {
         "cargo": cargo,
@@ -289,7 +331,7 @@ def collect() -> tuple[list[dict], list[dict]]:
                 for msg in batch:
                     count_read += 1
                     text = message_text(msg)
-                    if passes_filter(text):
+                    if passes_filter(text) and passes_location(text):
                         count_kept += 1
                         results.append(extract_job(msg, ch_name))
                 break
@@ -297,7 +339,7 @@ def collect() -> tuple[list[dict], list[dict]]:
             for msg in batch:
                 count_read += 1
                 text = message_text(msg)
-                if passes_filter(text):
+                if passes_filter(text) and passes_location(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 
