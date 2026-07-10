@@ -1,0 +1,136 @@
+{
+  "data_referencia": "2026-07-09",
+  "data_coleta": "2026-07-10",
+  "total_vagas": 16,
+  "vagas": [
+    {
+      "cargo": "Senior 3D Artist",
+      "empresa": "Oppaiman",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435930394",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Story Co",
+      "apply_link": "https://www.linkedin.com/jobs/view/4437951620",
+      "descricao": "United States • 🌎 On-Site",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Neooh",
+      "apply_link": "https://www.linkedin.com/jobs/view/4438843399",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Braintrust",
+      "apply_link": "https://app.usebraintrust.com/jobs/17514/?utm_channel=jobboard&utm_source=linkedin",
+      "descricao": "United States • 🌎 Remote • 📊 Director",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Aquent",
+      "apply_link": "https://aquent.com/find-work/211376",
+      "descricao": "United States • 🌎 On-Site • 💵  40 USD to 50 USD per hour • 📊 Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Creative Circle",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435900295",
+      "descricao": "United States • 🌎 Remote • 💵  70 USD to 76 USD per hour • 📊 Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Versende Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435693143",
+      "descricao": "United Kingdom • 🌎 Remote • 💵  40 GBP to 50 GBP per hour • 📊 Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer Midlevel",
+      "empresa": "Eletromidia",
+      "apply_link": "https://eletromidia.gupy.io/jobs/11607362",
+      "descricao": "Brazil • 🌎 On-Site",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior 3D Artist",
+      "empresa": "Oppaiman",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435930394",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Neooh",
+      "apply_link": "https://www.linkedin.com/jobs/view/4438843399",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Braintrust",
+      "apply_link": "https://app.usebraintrust.com/jobs/17514/?utm_channel=jobboard&utm_source=linkedin",
+      "descricao": "United States • 🌎 Remote • 📊 Director",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Creative Circle",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435900295",
+      "descricao": "United States • 🌎 Remote • 💵  70 USD to 76 USD per hour • 📊 Mid-Senior level",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Versende Ltd",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435693143",
+      "descricao": "United Kingdom • 🌎 Remote • 💵  40 GBP to 50 GBP per hour • 📊 Mid-Senior level",
+      "canal": "remote-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Senior 3D Artist",
+      "empresa": "Oppaiman",
+      "apply_link": "https://www.linkedin.com/jobs/view/4435930394",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "brazil-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Neooh",
+      "apply_link": "https://www.linkedin.com/jobs/view/4438843399",
+      "descricao": "Brazil • 🌎 Remote • 📊 Mid-Senior level",
+      "canal": "brazil-jobs",
+      "data_coleta": "2026-07-10"
+    },
+    {
+      "cargo": "Motion Designer Midlevel",
+      "empresa": "Eletromidia",
+      "apply_link": "https://eletromidia.gupy.io/jobs/11607362",
+      "descricao": "Brazil • 🌎 On-Site",
+      "canal": "brazil-jobs",
+      "data_coleta": "2026-07-10"
+    }
+  ],
+  "erros": []
+}

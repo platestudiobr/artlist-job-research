@@ -2,7 +2,7 @@
 ArtBlast | Art Jobs — Coletor de vagas via Discord REST API.
 
 Abordagem REST-only: sem WebSocket, sem dependência de discord.py.
-Funciona em ambientes com acesso restrito a discord.com/api/*.
+Usa `requests` (respeita HTTPS_PROXY / REQUESTS_CA_BUNDLE do ambiente).
 
 Autenticação (ordem de prioridade):
   1. DISCORD_USER_TOKEN  — user token da conta que está no servidor
@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,25 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = [
+    "games",
+    "game studio",
+    "gameplay",
+    "gaming",
+    "vfx",
+    "unreal",
+    "animator",
+]
+
+# Localidades aceitas (allowlist estrita): países onde inglês ou português
+# é idioma majoritário/oficial. Vagas com país fora desta lista são
+# descartadas — mesmo se o modo de trabalho for "Remote".
+ALLOWED_COUNTRIES = {
+    "united states", "united kingdom", "canada", "australia",
+    "new zealand", "ireland", "brazil", "portugal", "south africa",
+}
+
+FLAG_COUNTRY_RE = re.compile(r"[\U0001F1E6-\U0001F1FF]{2}\s*([A-Za-zÀ-ÿ ]+?)\s*[•\n]")
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -91,20 +105,22 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 # Discord snowflake = (timestamp_ms - DISCORD_EPOCH) << 22
 DISCORD_EPOCH = 1420070400000
 
+
 def date_to_snowflake(d: "datetime") -> int:
     ms = int(d.timestamp() * 1000)
     return (ms - DISCORD_EPOCH) << 22
 
-YESTERDAY_START = datetime(YESTERDAY.year, YESTERDAY.month, YESTERDAY.day, 0, 0, 0, tzinfo=timezone.utc)
-TODAY_START     = datetime(TODAY.year,     TODAY.month,     TODAY.day,     0, 0, 0, tzinfo=timezone.utc)
 
-AFTER_SNOWFLAKE  = str(date_to_snowflake(YESTERDAY_START))
+YESTERDAY_START = datetime(YESTERDAY.year, YESTERDAY.month, YESTERDAY.day, 0, 0, 0, tzinfo=timezone.utc)
+TODAY_START = datetime(TODAY.year, TODAY.month, TODAY.day, 0, 0, 0, tzinfo=timezone.utc)
+
+AFTER_SNOWFLAKE = str(date_to_snowflake(YESTERDAY_START))
 BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = requests.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,14 +135,14 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
             time.sleep(retry_after + 0.2)
             continue
         if resp.status_code == 401:
-            print(f"[ERRO] Token inválido (401). Verifique DISCORD_USER_TOKEN.", file=sys.stderr)
+            print("[ERRO] Token inválido (401). Verifique DISCORD_USER_TOKEN.", file=sys.stderr)
             sys.exit(1)
         if resp.status_code == 403:
             return None  # no permission
@@ -142,6 +158,15 @@ def passes_filter(text: str) -> bool:
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
+
+
+def extract_country(text: str) -> str:
+    m = FLAG_COUNTRY_RE.search(text)
+    return m.group(1).strip() if m else "N/D"
+
+
+def passes_location(text: str) -> bool:
+    return extract_country(text).strip().lower() in ALLOWED_COUNTRIES
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -160,7 +185,7 @@ def message_text(msg: dict) -> str:
         if embed.get("description"):
             parts.append(embed["description"])
         for field in embed.get("fields", []):
-            parts.append(f"{field.get('name','')}: {field.get('value','')}")
+            parts.append(f"{field.get('name', '')}: {field.get('value', '')}")
     return "\n".join(filter(None, parts)).strip()
 
 
@@ -177,29 +202,37 @@ def extract_link(text: str) -> str:
     return urls[0].rstrip(").,>") if urls else "Link não encontrado"
 
 
-def build_summary(text: str) -> str:
+def extract_title_company(first_line: str) -> tuple[str, str]:
+    clean = re.sub(r"^[^\w]*", "", first_line).strip()  # strip leading emoji
+    m = re.match(r"^(.+?)\s+at\s+(.+)$", clean)
+    if m:
+        return m.group(1).strip()[:120], m.group(2).strip()[:80]
+    return clean[:120] or "N/D", "N/D"
+
+
+def build_summary(text: str, country: str) -> str:
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    lines = [l for l in lines if not re.match(r"^https?://\S+$", l)]
-    return " | ".join(lines[:3])
+    # segunda linha traz país/modo/senioridade/salário separados por "•"
+    meta_line = lines[1] if len(lines) > 1 else ""
+    parts = [p.strip() for p in meta_line.split("•")]
+    if parts:
+        parts[0] = re.sub(r"^[\U0001F1E6-\U0001F1FF]{2}\s*", "", parts[0])
+    parts = [p for p in parts if p and p.lower() != country.lower()]
+    return " • ".join([country] + parts)[:400] if country != "N/D" else " • ".join(parts)[:400]
 
 
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
-
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
-    )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    cargo, empresa = extract_title_company(first_lines[0]) if first_lines else ("N/D", "N/D")
+    country = extract_country(text)
 
     return {
         "cargo": cargo,
         "empresa": empresa,
         "apply_link": extract_link(text),
-        "descricao": build_summary(text)[:400],
+        "descricao": build_summary(text, country),
         "canal": channel_name,
         "data_coleta": str(TODAY),
     }
@@ -275,21 +308,13 @@ def collect() -> tuple[list[dict], list[dict]]:
             if not batch:
                 break
 
-            # Discord returns newest-first; filter to yesterday only
-            batch_yesterday = [
-                m for m in batch
-                if is_yesterday(m["id"]) and int(m["id"]) < int(BEFORE_SNOWFLAKE)
-            ]
-
-            # If oldest message in batch is already before yesterday, stop
             oldest_in_batch = min(int(m["id"]) for m in batch)
             if oldest_in_batch < int(AFTER_SNOWFLAKE):
-                # We've gone before our window — process what's in window and stop
                 batch = [m for m in batch if int(m["id"]) >= int(AFTER_SNOWFLAKE)]
                 for msg in batch:
                     count_read += 1
                     text = message_text(msg)
-                    if passes_filter(text):
+                    if passes_filter(text) and passes_location(text):
                         count_kept += 1
                         results.append(extract_job(msg, ch_name))
                 break
@@ -297,7 +322,7 @@ def collect() -> tuple[list[dict], list[dict]]:
             for msg in batch:
                 count_read += 1
                 text = message_text(msg)
-                if passes_filter(text):
+                if passes_filter(text) and passes_location(text):
                     count_kept += 1
                     results.append(extract_job(msg, ch_name))
 
@@ -375,7 +400,7 @@ if __name__ == "__main__":
     results, errors = collect()
 
     json_path = save_json(results, errors)
-    md_path   = save_markdown(results, errors)
+    md_path = save_markdown(results, errors)
 
     print(f"\n[✓] JSON   → {json_path}")
     print(f"[✓] Report → {md_path}")
