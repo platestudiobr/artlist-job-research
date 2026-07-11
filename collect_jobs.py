@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,43 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Countries whose official/majority language is English or Portuguese.
+# On-site jobs whose posted country is NOT in this set are dropped, unless
+# the message also signals a remote/worldwide arrangement.
+EN_PT_COUNTRIES = {
+    "united states", "usa", "united states of america", "u.s.", "u.s.a.",
+    "united kingdom", "uk", "great britain", "england", "scotland", "wales",
+    "northern ireland", "canada", "australia", "new zealand", "ireland",
+    "south africa", "nigeria", "kenya", "ghana", "uganda", "zimbabwe", "zambia",
+    "india", "pakistan", "philippines", "singapore", "malta", "jamaica",
+    "trinidad and tobago", "belize", "guyana", "bahamas", "barbados",
+    "brazil", "portugal", "angola", "mozambique", "cape verde", "cabo verde",
+    "guinea-bissau", "são tomé and príncipe", "sao tome and principe",
+    "east timor", "timor-leste",
+}
+
+REMOTE_HINTS = ["remote", "worldwide", "anywhere", "global"]
+
+COUNTRY_FLAG_RE = re.compile(
+    r"[\U0001F1E6-\U0001F1FF]{2}\s*([A-Za-z][A-Za-z.'\- ]{2,40}?)(?:\s*•|\s*\||\s*$)"
+)
+
+
+def extract_country(text: str) -> str | None:
+    m = COUNTRY_FLAG_RE.search(text)
+    return m.group(1).strip() if m else None
+
+
+def passes_locale(text: str) -> bool:
+    country = extract_country(text)
+    if country is None:
+        return True
+    if country.lower() in EN_PT_COUNTRIES:
+        return True
+    lower = text.lower()
+    return any(r in lower for r in REMOTE_HINTS)
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +136,12 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+_PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+_CA_BUNDLE = "/root/.ccr/ca-bundle.crt"
+SESSION = cffi.Session(
+    proxies={"https": _PROXY, "http": _PROXY} if _PROXY else None,
+    verify=_CA_BUNDLE if (_PROXY and os.path.exists(_CA_BUNDLE)) else True,
+)
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +156,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -141,7 +178,11 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    if not passes_locale(text):
+        return False
+    return True
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -183,23 +224,32 @@ def build_summary(text: str) -> str:
     return " | ".join(lines[:3])
 
 
+LEADING_EMOJI_RE = re.compile(
+    r"^[\U0001F000-\U0001FFFF←-⯿☀-➿️\s]+"
+)
+
+
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
-    first_lines = [l.strip() for l in text.splitlines() if l.strip()]
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    title_line = LEADING_EMOJI_RE.sub("", lines[0]).strip() if lines else ""
 
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
-    )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    if " at " in title_line:
+        cargo, empresa = title_line.split(" at ", 1)
+        cargo, empresa = cargo.strip()[:120], empresa.strip()[:80]
+    else:
+        cargo = title_line[:120] or "N/D"
+        empresa = "N/D"
+
+    meta_lines = [l for l in lines[1:] if "http://" not in l and "https://" not in l][:3]
+    descricao = " | ".join(meta_lines)[:400] if meta_lines else "N/D"
 
     return {
-        "cargo": cargo,
-        "empresa": empresa,
+        "cargo": cargo or "N/D",
+        "empresa": empresa or "N/D",
         "apply_link": extract_link(text),
-        "descricao": build_summary(text)[:400],
+        "descricao": descricao,
         "canal": channel_name,
         "data_coleta": str(TODAY),
     }
