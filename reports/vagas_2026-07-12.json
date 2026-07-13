@@ -1,0 +1,84 @@
+{
+  "data_referencia": "2026-07-12",
+  "data_coleta": "2026-07-13",
+  "canais_processados": [
+    "3d-jobs",
+    "motion-design-jobs",
+    "remote-jobs",
+    "brazil-jobs"
+  ],
+  "total_vagas": 8,
+  "vagas": [
+    {
+      "cargo": "Mid Senior 3D Artist",
+      "empresa": "Twin Fang",
+      "apply_link": "https://www.twinfang.net/careers/3d-artist",
+      "descricao": "United States • On-Site • Mid-Senior level",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "3D Artist",
+      "empresa": "Invisionxrstudios Pvt Ltd",
+      "apply_link": "https://www.invisionxrstudios.com/contact/",
+      "descricao": "United States • On-Site",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Tn Solutions",
+      "apply_link": "https://www.chosing.vn/job-details/10",
+      "descricao": "United States • On-Site",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Jack Nimble",
+      "apply_link": "https://forms.monday.com/forms/d10fc1a2a2414a803c3612c5b94c1632?r=use1",
+      "descricao": "Australia • On-Site • Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Motion Graphics Designer",
+      "empresa": "Hire Feed",
+      "apply_link": "https://jobs.micro1.ai/post/e22e6e0d-be70-4b2f-91d1-4e55aa67ef6d?referralCode=e91c9585-63ad-45aa-9820-d63708190a83&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
+      "descricao": "United States • Remote • 15 USD to 65 USD per hour • Associate",
+      "canal": "motion-design-jobs, remote-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Motion Graphics Designer Video Editor",
+      "empresa": "Blueprint",
+      "apply_link": "https://www.linkedin.com/jobs/view/4439104160",
+      "descricao": "United States • On-Site • 35 USD to 40 USD per hour • Associate",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Harvey Nash",
+      "apply_link": "https://www.linkedin.com/jobs/view/4438370862",
+      "descricao": "United States • On-Site • 40 USD to 44 USD per hour • Mid-Senior level",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-13"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Palerto Studio",
+      "apply_link": "https://www.palerto.com/vacancies/motion-designer",
+      "descricao": "United States • On-Site",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-13"
+    }
+  ],
+  "erros": [],
+  "observacoes": [
+    "Vagas cross-postadas em mais de um canal têm o campo 'canal' com múltiplos valores separados por vírgula.",
+    "Filtro de localidade aplicado: apenas vagas em localidades de língua inglesa ou portuguesa.",
+    "Vagas descartadas por localidade (México, Alemanha, Emirados Árabes Unidos): 3 vagas únicas (2 cross-postadas).",
+    "Canal brazil-jobs: 1 mensagem lida no período, nenhuma passou no filtro de termos."
+  ]
+}
