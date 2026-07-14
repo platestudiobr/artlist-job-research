@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,42 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Countries whose primary spoken language is English or Portuguese.
+# Job posts explicitly tagged with any other country are dropped even if
+# the text otherwise passes the include-term filter (allowlist, not
+# denylist — the universe of "other" countries is too large to enumerate).
+EN_PT_COUNTRIES = [
+    "united states", "usa", "u.s.a", "united kingdom", "u.k.", "england",
+    "scotland", "wales", "northern ireland", "canada", "australia",
+    "new zealand", "ireland", "south africa",
+    "brazil", "brasil", "portugal", "angola", "mozambique", "moçambique",
+    "cape verde", "cabo verde", "guinea-bissau", "guiné-bissau",
+    "east timor", "timor-leste", "são tomé", "sao tome",
+]
+
+# Common non-English/Portuguese-speaking countries seen in job feeds.
+# Used only to positively detect a disqualifying location; anything not
+# on either list is left unfiltered (can't tell, so don't drop it).
+OTHER_COUNTRIES = [
+    "belarus", "morocco", "mexico", "germany", "france", "spain", "italy",
+    "netherlands", "poland", "sweden", "norway", "denmark", "finland",
+    "russia", "china", "japan", "south korea", "turkey", "argentina",
+    "chile", "colombia", "israel", "ukraine", "czech republic", "austria",
+    "belgium", "switzerland", "india", "pakistan", "indonesia", "vietnam",
+    "thailand", "philippines", "egypt", "united arab emirates", "saudi arabia",
+    "nigeria", "kenya", "ghana", "romania", "hungary", "greece", "serbia",
+    "croatia", "bulgaria", "slovakia", "slovenia", "lithuania", "latvia",
+    "estonia", "iceland", "malaysia", "singapore", "taiwan", "hong kong",
+]
+
+
+def location_allowed(text: str) -> bool:
+    lower = text.lower()
+    if any(c in lower for c in OTHER_COUNTRIES):
+        return False
+    return True
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +135,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +150,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30)
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -141,7 +172,11 @@ def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
         return False
-    return any(inc in lower for inc in INCLUDE_TERMS)
+    if not any(inc in lower for inc in INCLUDE_TERMS):
+        return False
+    if not location_allowed(text):
+        return False
+    return True
 
 
 def is_yesterday(snowflake_id: str) -> bool:
@@ -177,29 +212,39 @@ def extract_link(text: str) -> str:
     return urls[0].rstrip(").,>") if urls else "Link não encontrado"
 
 
-def build_summary(text: str) -> str:
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    lines = [l for l in lines if not re.match(r"^https?://\S+$", l)]
-    return " | ".join(lines[:3])
+def build_summary(lines: list[str]) -> str:
+    # lines[0] is the "Title at Company" header; the next line(s) typically
+    # hold "flag Country • work-type • salary • level" style metadata.
+    parts: list[str] = []
+    for line in lines[1:3]:
+        if re.match(r"^apply\b", line, re.IGNORECASE) or line == "---":
+            continue
+        parts += [p.strip() for p in re.split(r"•", line) if p.strip()]
+    parts = [p for p in parts if "first to apply" not in p.lower()]
+    return " | ".join(parts[:3])
 
 
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
-    first_lines = [l.strip() for l in text.splitlines() if l.strip()]
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    header = lines[0] if lines else ""
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    # Strip a leading emoji/symbol (e.g. "👤 ") before the title.
+    segment = re.sub(r"^[^\w]+", "", header).strip()
 
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
-    )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    if " at " in segment:
+        cargo, empresa = segment.rsplit(" at ", 1)
+        cargo = cargo.strip()[:120] or "N/D"
+        empresa = empresa.strip()[:80] or "N/D"
+    else:
+        cargo = segment[:120] or "N/D"
+        empresa = "N/D"
 
     return {
         "cargo": cargo,
         "empresa": empresa,
         "apply_link": extract_link(text),
-        "descricao": build_summary(text)[:400],
+        "descricao": build_summary(lines)[:400] or "N/D",
         "canal": channel_name,
         "data_coleta": str(TODAY),
     }
