@@ -27,7 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from curl_cffi import requests as cffi
+import requests as cffi
 
 # ── auth ──────────────────────────────────────────────────────────────────────
 USER_TOKEN = os.environ.get("DISCORD_USER_TOKEN", "").strip()
@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,7 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +100,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -119,7 +115,7 @@ HEADERS = {
 def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
     url = DISCORD_API + path
     for attempt in range(retries):
-        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify=False)
+        resp = SESSION.get(url, headers=HEADERS, params=params, timeout=30, verify="/root/.ccr/ca-bundle.crt")
         if resp.status_code == 429:
             retry_after = float(resp.json().get("retry_after", 1.0))
             print(f"    [!] Rate limited. Aguardando {retry_after:.1f}s…")
@@ -183,25 +179,62 @@ def build_summary(text: str) -> str:
     return " | ".join(lines[:3])
 
 
+EN_PT_COUNTRIES = {
+    "united states", "united kingdom", "canada", "ireland", "australia",
+    "new zealand", "south africa", "brazil", "portugal", "singapore",
+}
+
+NON_EN_PT_COUNTRIES = {
+    "japan", "argentina", "mexico", "colombia", "denmark", "germany",
+    "france", "spain", "italy", "china", "south korea", "korea", "india",
+    "netherlands", "sweden", "norway", "poland", "chile", "peru",
+    "venezuela", "uruguay", "paraguay", "ecuador", "bolivia", "russia",
+    "ukraine", "turkey", "greece", "austria", "switzerland", "belgium",
+    "finland", "czech republic", "hungary", "romania", "israel",
+    "united arab emirates", "saudi arabia", "indonesia", "vietnam",
+    "thailand", "philippines", "malaysia",
+}
+
+
+def passes_locale_filter(text: str) -> bool:
+    lower = text.lower()
+    if any(c in lower for c in NON_EN_PT_COUNTRIES):
+        return False
+    return True
+
+
 def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    title_line = first_lines[0].lstrip("👤🎬🎨🧑‍🎨 \t") if first_lines else ""
 
-    empresa_match = re.search(
-        r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
+    role_company = re.match(
+        r"^(.*?)\s+(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)\s*$",
+        title_line,
     )
-    empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+    if role_company:
+        cargo = role_company.group(1).strip()[:120]
+        empresa = role_company.group(2).strip()[:80]
+    else:
+        cargo = title_line[:120] or "N/D"
+        empresa_match = re.search(
+            r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
+            text,
+        )
+        empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+
+    detail_lines = [l for l in first_lines[1:] if not re.match(r"^https?://\S+$", l)]
+    descricao = " | ".join(detail_lines[:3]) if detail_lines else build_summary(text)
 
     return {
         "cargo": cargo,
         "empresa": empresa,
         "apply_link": extract_link(text),
-        "descricao": build_summary(text)[:400],
+        "descricao": descricao[:400],
         "canal": channel_name,
         "data_coleta": str(TODAY),
+        "_locale_ok": passes_locale_filter(text),
     }
 
 
@@ -290,16 +323,20 @@ def collect() -> tuple[list[dict], list[dict]]:
                     count_read += 1
                     text = message_text(msg)
                     if passes_filter(text):
-                        count_kept += 1
-                        results.append(extract_job(msg, ch_name))
+                        job = extract_job(msg, ch_name)
+                        if job.pop("_locale_ok"):
+                            count_kept += 1
+                            results.append(job)
                 break
 
             for msg in batch:
                 count_read += 1
                 text = message_text(msg)
                 if passes_filter(text):
-                    count_kept += 1
-                    results.append(extract_job(msg, ch_name))
+                    job = extract_job(msg, ch_name)
+                    if job.pop("_locale_ok"):
+                        count_kept += 1
+                        results.append(job)
 
             if len(batch) < 100:
                 break
@@ -309,7 +346,27 @@ def collect() -> tuple[list[dict], list[dict]]:
 
         print(f"    lidas={count_read}  aceitas={count_kept}")
 
-    return results, errors
+    return dedupe(results), errors
+
+
+def dedupe(results: list[dict]) -> list[dict]:
+    by_link: dict[str, dict] = {}
+    order: list[str] = []
+    for i, job in enumerate(results):
+        link = job["apply_link"]
+        key = link if link != "Link não encontrado" else f"__nolink_{i}"
+        if key not in by_link:
+            by_link[key] = {**job, "canal": [job["canal"]]}
+            order.append(key)
+        else:
+            if job["canal"] not in by_link[key]["canal"]:
+                by_link[key]["canal"].append(job["canal"])
+    deduped = []
+    for key in order:
+        job = by_link[key]
+        job["canal"] = ", ".join(job["canal"])
+        deduped.append(job)
+    return deduped
 
 
 # ── report ─────────────────────────────────────────────────────────────────────
@@ -339,22 +396,16 @@ def save_markdown(results: list, errors: list) -> Path:
     if not results:
         lines.append("_Nenhuma vaga relevante encontrada._")
     else:
-        by_channel: dict[str, list] = {}
-        for job in results:
-            by_channel.setdefault(job["canal"], []).append(job)
-
-        for ch, jobs in by_channel.items():
-            lines += [f"## #{ch}  ({len(jobs)} vaga(s))", ""]
-            for i, job in enumerate(jobs, 1):
-                lines += [
-                    f"### {i}. {job['cargo']}",
-                    f"**Empresa:** {job['empresa']}  ",
-                    f"**Candidatura:** <{job['apply_link']}>  ",
-                    f"**Descrição:** {job['descricao']}  ",
-                    f"**Canal:** #{job['canal']}  ",
-                    f"**Coletado em:** {job['data_coleta']}  ",
-                    "",
-                ]
+        for i, job in enumerate(results, 1):
+            lines += [
+                f"### {i}. {job['cargo']}",
+                f"**Empresa:** {job['empresa']}  ",
+                f"**Candidatura:** <{job['apply_link']}>  ",
+                f"**Descrição:** {job['descricao']}  ",
+                f"**Canal:** #{job['canal']}  ",
+                f"**Coletado em:** {job['data_coleta']}  ",
+                "",
+            ]
 
     if errors:
         lines += ["---", "## Avisos / Erros", ""]
