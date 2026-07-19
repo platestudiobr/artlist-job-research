@@ -59,19 +59,15 @@ TARGET_GUILD_NAMES_KW = ["artblast", "art jobs", "artlist"]
 
 TARGET_CHANNELS = [
     "3d-jobs",
-    "vfx-jobs",
     "motion-design-jobs",
     "remote-jobs",
-    "us-jobs",
-    "eu-jobs",
-    "3d-us-jobs",
+    "brazil-jobs",
 ]
 
 INCLUDE_TERMS = [
     "motion designer",
     "3d motion designer",
     "3d artist",
-    "vfx artist",
     "lighting artist",
     "look development",
     "lookdev",
@@ -79,7 +75,54 @@ INCLUDE_TERMS = [
     "motion graphics",
 ]
 
-EXCLUDE_TERMS = ["games", "game studio", "gaming"]
+EXCLUDE_TERMS = ["games", "game studio", "gameplay", "gaming", "vfx", "unreal", "animator"]
+
+# Locales whose primary language is neither English nor Portuguese.
+# Jobs explicitly tied to one of these are dropped even if they pass the
+# include/exclude keyword filters above. (Best-effort list — not exhaustive.)
+NON_EN_PT_LOCALE_TERMS = [
+    "germany", "deutschland", "berlin", "munich", "münchen",
+    "france", "paris", "french speaking",
+    "spain", "madrid", "barcelona", "spanish speaking",
+    "mexico", "méxico", "mexico city",
+    "argentina", "buenos aires",
+    "colombia", "bogota", "bogotá",
+    "chile", "santiago",
+    "peru", "lima",
+    "italy", "italia", "milan", "rome",
+    "netherlands", "amsterdam", "dutch speaking",
+    "belgium", "brussels",
+    "poland", "warsaw", "polish speaking",
+    "czech", "prague",
+    "austria", "vienna",
+    "switzerland", "zurich", "geneva",
+    "russia", "moscow",
+    "ukraine", "kyiv", "kiev",
+    "romania", "bucharest",
+    "hungary", "budapest",
+    "greece", "athens",
+    "china", "beijing", "shanghai", "mandarin speaking",
+    "japan", "tokyo", "japanese speaking",
+    "korea", "seoul", "korean speaking",
+    "taiwan", "taipei",
+    "hong kong",
+    "vietnam", "hanoi", "ho chi minh",
+    "thailand", "bangkok",
+    "indonesia", "jakarta",
+    "malaysia", "kuala lumpur",
+    "sweden", "stockholm",
+    "denmark", "copenhagen",
+    "norway", "oslo",
+    "finland", "helsinki",
+    "turkey", "istanbul",
+    "israel", "tel aviv", "hebrew speaking",
+    "india", "bangalore", "mumbai", "hindi speaking",
+    "pakistan", "karachi",
+    "bangladesh", "dhaka",
+    "egypt", "cairo",
+    "saudi arabia", "riyadh", "dubai", "uae", "qatar", "doha",
+    "morocco", "tunisia",
+]
 
 TODAY = datetime.now(timezone.utc).date()
 YESTERDAY = TODAY - timedelta(days=1)
@@ -104,7 +147,7 @@ BEFORE_SNOWFLAKE = str(date_to_snowflake(TODAY_START))
 
 # ── REST client ────────────────────────────────────────────────────────────────
 
-SESSION = cffi.Session(impersonate="chrome120")
+SESSION = cffi.Session()
 HEADERS = {
     "Authorization": AUTH_HEADER,
     "User-Agent": (
@@ -140,6 +183,8 @@ def api_get(path: str, params: dict | None = None, retries: int = 3) -> Any:
 def passes_filter(text: str) -> bool:
     lower = text.lower()
     if any(ex in lower for ex in EXCLUDE_TERMS):
+        return False
+    if any(loc in lower for loc in NON_EN_PT_LOCALE_TERMS):
         return False
     return any(inc in lower for inc in INCLUDE_TERMS)
 
@@ -187,13 +232,21 @@ def extract_job(msg: dict, channel_name: str) -> dict:
     text = message_text(msg)
     first_lines = [l.strip() for l in text.splitlines() if l.strip()]
 
-    cargo = first_lines[0][:120] if first_lines else "N/D"
+    headline = first_lines[0][:160] if first_lines else "N/D"
+    # Strip leading emoji/pictographs (e.g. "👤 ") from bot-formatted headlines
+    headline = re.sub(r"^[^\w]+", "", headline).strip()
 
     empresa_match = re.search(
         r"(?:at|@|with|for)\s+([A-Z][^\n|–\-,]{1,60}?)(?:\s*[|\-–,]|\s*$|\s*\n)",
-        text,
+        headline,
     )
     empresa = empresa_match.group(1).strip()[:80] if empresa_match else "N/D"
+
+    cargo = headline
+    if empresa_match:
+        cargo = headline[: empresa_match.start()].strip()
+        cargo = re.sub(r"\s+(?:at|@|with|for)$", "", cargo).strip()
+    cargo = cargo or headline
 
     return {
         "cargo": cargo,
@@ -312,6 +365,18 @@ def collect() -> tuple[list[dict], list[dict]]:
     return results, errors
 
 
+def dedupe(results: list[dict]) -> list[dict]:
+    seen: set[str] = set()
+    deduped: list[dict] = []
+    for job in results:
+        key = job["apply_link"] if job["apply_link"] != "Link não encontrado" else f"{job['cargo']}|{job['empresa']}"
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(job)
+    return deduped
+
+
 # ── report ─────────────────────────────────────────────────────────────────────
 
 def save_json(results: list, errors: list) -> Path:
@@ -373,6 +438,7 @@ if __name__ == "__main__":
     print(f"[i] Data de coleta (hoje):      {TODAY}")
 
     results, errors = collect()
+    results = dedupe(results)
 
     json_path = save_json(results, errors)
     md_path   = save_markdown(results, errors)

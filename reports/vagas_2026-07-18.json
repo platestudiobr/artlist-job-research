@@ -1,0 +1,40 @@
+{
+  "data_referencia": "2026-07-18",
+  "data_coleta": "2026-07-19",
+  "total_vagas": 4,
+  "vagas": [
+    {
+      "cargo": "Senior Lighting Artist",
+      "empresa": "Keywords Studios",
+      "apply_link": "https://www.linkedin.com/jobs/view/4442166808",
+      "descricao": "👤 Senior Lighting Artist at Keywords Studios | 🇨🇦 Canada • 🌎 Remote • 💵  95,000 CAD to 100,000 CAD per year • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-19"
+    },
+    {
+      "cargo": "Lighting Artist",
+      "empresa": "Keywords Studios",
+      "apply_link": "https://www.linkedin.com/jobs/view/4442180332",
+      "descricao": "👤 Lighting Artist at Keywords Studios | 🇺🇸 United States • 🌎 Remote • 💵  70,000 USD to 80,000 USD per year • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "3d-jobs",
+      "data_coleta": "2026-07-19"
+    },
+    {
+      "cargo": "Senior Motion Designer",
+      "empresa": "Trinity Broadcasting Network",
+      "apply_link": "https://www.linkedin.com/jobs/view/4441351531",
+      "descricao": "👤 Senior Motion Designer at Trinity Broadcasting Network | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 5 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-19"
+    },
+    {
+      "cargo": "Motion Designer",
+      "empresa": "Hireart",
+      "apply_link": "https://app.hireart.com/jobs/d9421765/apply?utm_campaign=linkedin-p5-Premium&utm_medium=external&utm_source=linkedin",
+      "descricao": "👤 Motion Designer at Hireart | 🇺🇸 United States • 🌎 On-Site • 📊 Mid-Senior level | 📅 4 hours ago • 🔥 Be the first to apply!",
+      "canal": "motion-design-jobs",
+      "data_coleta": "2026-07-19"
+    }
+  ],
+  "erros": []
+}
